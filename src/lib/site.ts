@@ -30,6 +30,7 @@ export const navLinks = [
   { href: "/collections/natalia", label: "ناتاليا · شتوي" },
   { href: "/collections/imperial", label: "امبريال · صيفي" },
   { href: "/products", label: "كل المنتجات" },
+  { href: "/design-room", label: "صمّمي أوضتك" },
   { href: "/where-to-buy", label: "أقرب تاجر" },
   { href: "/traders", label: "للتجار" },
   { href: "/contact", label: "تصميم خاص" },

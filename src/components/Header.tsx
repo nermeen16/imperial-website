@@ -39,9 +39,9 @@ export default function Header() {
           ))}
         </div>
       </div>
-      <div className="container-x flex h-18 items-center justify-between gap-4 py-3">
-        <Logo />
-        <nav className="hidden xl:flex items-center gap-6 text-[15px]">
+      <div className="container-x flex h-14 items-center justify-between gap-4 py-2 sm:h-18 sm:py-3">
+        <Logo className="h-5 w-auto sm:h-7 xl:h-8" />
+        <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[14.5px] whitespace-nowrap">
           {navLinks.map((l) => (
             <Link
               key={l.href}
