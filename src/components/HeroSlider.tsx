@@ -27,9 +27,9 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
   };
 
   return (
-    <section className="container-x pt-5">
+    <section className="px-3 pt-3 sm:px-5 sm:pt-4">
       <div
-        className="relative overflow-hidden rounded-[2rem] bg-[#4a3208] shadow-xl outline-none"
+        className="relative overflow-hidden rounded-[1.5rem] bg-[#3a2808] shadow-xl outline-none sm:rounded-[2rem]"
         aria-roledescription="carousel"
         aria-label="أحدث كولكشنز امبريال"
         tabIndex={0}
@@ -44,36 +44,38 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
           startX.current = null;
         }}
       >
-        <div className="relative h-[640px] sm:h-[560px] lg:h-[600px]">
+        <div className="relative h-[78svh] min-h-[520px] max-h-[860px]">
           {slides.map((s, k) => (
             <div
               key={s.image + k}
               className={`absolute inset-0 transition-opacity duration-1000 ${k === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
               aria-hidden={k !== i}
             >
-              {/* خلفية من نفس الصورة */}
-              <Image src={s.image} alt="" fill sizes="100vw" priority={k === 0} className="scale-110 object-cover blur-2xl brightness-[.55]" />
-              <div className="absolute inset-0 bg-gradient-to-l from-[#4a3208]/85 via-[#4a3208]/40 to-transparent" />
-
-              <div className="relative grid h-full content-center items-center gap-5 p-6 pb-14 sm:grid-cols-[1.1fr_1fr] sm:p-12 lg:px-16">
-                <div className={`order-2 space-y-4 text-white transition-all duration-1000 sm:order-1 ${k === i ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
-                  <p className="text-sm font-bold text-accent-light">{s.eyebrow}</p>
-                  <h2 className="font-display text-3xl leading-snug sm:text-4xl lg:text-5xl">{s.title}</h2>
-                  <p className="max-w-md leading-7 text-white/80">{s.text}</p>
-                  <Link href={s.href} className="btn btn-accent mt-2">{s.cta}</Link>
-                </div>
-                <div className="relative order-1 mx-auto h-[260px] w-[208px] sm:order-2 sm:h-[460px] sm:w-[368px] lg:h-[500px] lg:w-[400px]">
-                  <Image src={s.image} alt={s.title} fill sizes="(max-width:640px) 208px, 400px" priority={k === 0} className="rounded-3xl object-cover shadow-2xl ring-1 ring-white/20" />
-                </div>
+              <Image
+                src={s.image}
+                alt={s.title}
+                fill
+                sizes="100vw"
+                quality={85}
+                priority={k === 0}
+                style={{ objectPosition: s.focus ?? "50% 50%" }}
+                className={`object-cover transition-transform duration-[7000ms] ease-out ${k === i ? "scale-105" : "scale-100"}`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" />
+              <div className={`absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-16 text-center text-white transition-all duration-1000 sm:pb-20 ${k === i ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+                <p className="mb-3 rounded-full border border-white/40 bg-white/10 px-4 py-1 text-sm backdrop-blur">{s.eyebrow}</p>
+                <h2 className="max-w-4xl font-display text-4xl leading-tight drop-shadow-lg sm:text-6xl lg:text-7xl">{s.title}</h2>
+                <p className="mt-4 max-w-xl text-base leading-7 text-white/90 drop-shadow sm:text-lg">{s.text}</p>
+                <Link href={s.href} className="btn btn-accent mt-6 !px-8 !py-3.5 text-lg">{s.cta}</Link>
               </div>
             </div>
           ))}
         </div>
 
-        <button onClick={() => go(i - 1)} aria-label="السابق" className="absolute top-1/2 right-3 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-brand shadow transition hover:bg-white sm:grid">
+        <button onClick={() => go(i - 1)} aria-label="السابق" className="absolute top-1/2 right-5 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white text-brand shadow-lg transition hover:scale-105 sm:grid">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 6l6 6-6 6" /></svg>
         </button>
-        <button onClick={() => go(i + 1)} aria-label="التالي" className="absolute top-1/2 left-3 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-brand shadow transition hover:bg-white sm:grid">
+        <button onClick={() => go(i + 1)} aria-label="التالي" className="absolute top-1/2 left-5 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white text-brand shadow-lg transition hover:scale-105 sm:grid">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 6l-6 6 6 6" /></svg>
         </button>
 

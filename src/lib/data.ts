@@ -150,7 +150,75 @@ const pending: Pending[] = [
   ["luka", "لوكا", "blankets", 960],
 ];
 
+// ---- تفاصيل الموديلات اللي صورها وصلت ----
+const img = (m: string, f: string) => `/products/${m}/${f}.webp`;
+const details: Record<string, Partial<Product>> = {
+  mahy: {
+    nameEn: "MAHY",
+    badge: "تطريز تركي",
+    description:
+      "طقم دفاية 4 قطع من قطيفة ناعمة جدًا، بكشكشة وتطريز دانتيل تركي على الأطراف وأكياس المخدات. موديل ماهي من كولكشن ناتاليا شتا 2027.",
+    colors: [{ name: "روز", hex: "#c8616c", images: [img("mahy", "rose"), img("mahy", "rose-specs"), img("mahy", "rose-pillow")] }],
+    sizes: ["240 × 260 سم"],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "محتوى الطقم", value: "4 قطع: كفر دفاية + 2 كيس مخدة + كيس مخدة طويل" },
+      { label: "كفر الدفاية", value: "240 × 260 سم" },
+      { label: "أكياس المخدات", value: "2 × (55 × 70 سم)" },
+      { label: "كيس المخدة الطويل", value: "45 × 170 سم" },
+      { label: "التطريز", value: "تطريز تركي (Turkish Embroidery)" },
+    ],
+  },
+  elvira: {
+    nameEn: "ELVIRA",
+    badge: "تطريز تركي",
+    description:
+      "مفرش قطيفة بنقشة بارزة فخمة، وأطراف دانتيل مطرز تركي بشكل موجي — لمسة ملكية لأوضة العروسة. موديل ألفيرا من كولكشن ناتاليا شتا 2027.",
+    colors: [{ name: "أوف وايت", hex: "#efe6da", images: [img("elvira", "offwhite")] }],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "الخامة", value: "قطيفة بنقشة بارزة" },
+      { label: "التطريز", value: "دانتيل تطريز تركي (Turkish Embroidery)" },
+    ],
+  },
+  "natalia-brand-quilt": {
+    nameEn: "BRAND",
+    description:
+      "لحاف قطيفة بنقشة أوراق بارزة، ناعم ودافي جدًا، بمقاس مميز وأكياس مخدات بنفس النقشة. متاح بخمس ألوان.",
+    colors: [
+      { name: "بيج", hex: "#b9a690", images: [img("brand", "beige")] },
+      { name: "موف", hex: "#7d5a6b", images: [img("brand", "mauve")] },
+      { name: "بني", hex: "#6e5645", images: [img("brand", "brown")] },
+      { name: "زيتي", hex: "#6f7358", images: [img("brand", "olive")] },
+      { name: "رمادي جرافيت", hex: "#4e535c", images: [img("brand", "graphite")] },
+    ],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "الخامة", value: "قطيفة بنقشة أوراق بارزة" },
+      { label: "المميزات", value: "مقاس مميز · تصميم فريد · دفا عالي" },
+    ],
+  },
+  "pistache-quilt": {
+    nameEn: "PISTAJ",
+    description:
+      "طقم لحاف 4 قطع من فرو مضلّع ناعم جدًا (كوردروي فرو)، دافي وخفيف ومريح.",
+    colors: [
+      { name: "روز موف", hex: "#b88c92", images: [img("pistaj", "mauve-specs")] },
+      { name: "بينك", hex: "#dc9aa2", images: [img("pistaj", "pink")] },
+    ],
+    sizes: ["240 × 260 سم"],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "محتوى الطقم", value: "4 قطع: كفر لحاف + 2 كيس مخدة + كوشن" },
+      { label: "كفر اللحاف", value: "240 × 260 سم" },
+      { label: "أكياس المخدات", value: "2 × (75 × 60 سم)" },
+      { label: "الكوشن", value: "45 × 45 سم" },
+    ],
+  },
+};
+
 for (const [slug, name, category, price, kids] of pending) {
+  const extra = details[slug];
   products.push({
     slug,
     name,
@@ -166,8 +234,12 @@ for (const [slug, name, category, price, kids] of pending) {
       ...(kids ? [{ label: "مناسب لـ", value: "الأطفال" }] : []),
     ],
     badge: kids ? "أطفال" : undefined,
+    ...extra,
   });
 }
+
+// الموديلات اللي ليها صور تظهر الأول
+products.sort((a, b) => Number(b.colors.length > 0) - Number(a.colors.length > 0));
 
 export const dealers: Dealer[] = [
   { id: "d1", name: "معرض النور للمفروشات", governorate: "القاهرة", city: "مدينة نصر", address: "شارع عباس العقاد", phone: "01000000001", lat: 30.0566, lng: 31.3301 },
@@ -201,10 +273,11 @@ export function getLine(slug: string) {
 
 // ---- سلايدر أول الصفحة الرئيسية ----
 // لإضافة سلايد: حطي الصورة في public/slides/ وضيفي عنصر هنا
-export type Slide = { image: string; eyebrow: string; title: string; text: string; cta: string; href: string };
+export type Slide = { image: string; focus?: string; eyebrow: string; title: string; text: string; cta: string; href: string };
 export const heroSlides: Slide[] = [
   {
     image: "/collections/natalia-winter.webp",
+    focus: "50% 72%",
     eyebrow: "ناتاليا · شتا 2027",
     title: "دفا يدوم.. وفخامة في كل تفصيلة",
     text: "كولكشن الشتا الجديد من امبريال: دفايات ولحافات ومفارش بقطيفة ناعمة ونقشات بارزة.",
@@ -212,7 +285,35 @@ export const heroSlides: Slide[] = [
     href: "/collections/natalia",
   },
   {
+    image: "/products/mahy/rose.webp",
+    focus: "50% 32%",
+    eyebrow: "تطريز تركي · شتا 2027",
+    title: "ماهي.. نعومة القطيفة بلمسة دانتيل",
+    text: "طقم 4 قطع بكشكشة وتطريز تركي على الأطراف وأكياس المخدات.",
+    cta: "شوفي ماهي",
+    href: "/products/mahy",
+  },
+  {
+    image: "/products/elvira/offwhite.webp",
+    focus: "35% 40%",
+    eyebrow: "لأوضة العروسة",
+    title: "ألفيرا.. فخامة الأوف وايت",
+    text: "مفرش بنقشة بارزة وأطراف دانتيل مطرز تركي بشكل موجي.",
+    cta: "شوفي ألفيرا",
+    href: "/products/elvira",
+  },
+  {
+    image: "/products/brand/mauve.webp",
+    focus: "50% 40%",
+    eyebrow: "مقاس مميز · دفا عالي",
+    title: "لحاف براند.. بخمس ألوان",
+    text: "قطيفة بنقشة أوراق بارزة: بيج، موف، بني، زيتي ورمادي جرافيت.",
+    cta: "اختاري لونك",
+    href: "/products/natalia-brand-quilt",
+  },
+  {
     image: "/products/dolly/lavender.webp",
+    focus: "65% 36%",
     eyebrow: "موديل الموسم",
     title: "دفاية دوللي.. بخمس ألوان",
     text: "كحلي، لافندر، سيلفر، موكا، ورمادي × برونزي — اختاري لونك واطلبيه على الواتساب.",
@@ -220,15 +321,17 @@ export const heroSlides: Slide[] = [
     href: "/products/dolly",
   },
   {
-    image: "/videos/imperial-poster.jpg",
-    eyebrow: "امبريال · صيف 2027",
-    title: "نوم أهدى.. بيبدأ من امبريال",
-    text: "خط الصيف بخامات خفيفة ومريحة وتصميمات راقية لكل أوضة نوم.",
-    cta: "اكتشفي امبريال",
-    href: "/collections/imperial",
+    image: "/products/pistaj/pink.webp",
+    focus: "55% 55%",
+    eyebrow: "طقم 4 قطع",
+    title: "بيستاج.. فرو مضلّع ناعم ودافي",
+    text: "كفر لحاف 240 × 260 مع مخدتين وكوشن.",
+    cta: "شوفي بيستاج",
+    href: "/products/pistache-quilt",
   },
   {
     image: "/products/dolly/charcoal.webp",
+    focus: "65% 36%",
     eyebrow: "تصميم خاص للعروسة",
     title: "عندك موديل في دماغك؟ احنا نعملهولك",
     text: "ابعتي صورة الموديل واسم التاجر، وهنجهزه ونبلغ التاجر بالسعر والميعاد.",
