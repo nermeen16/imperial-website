@@ -5,20 +5,22 @@ import Link from "next/link";
 import { useState } from "react";
 import { PinIcon, WhatsAppIcon } from "@/components/Icons";
 import type { Category, Line, Product } from "@/lib/data";
-import { site, whatsappLink } from "@/lib/site";
+import { formatPrice, site, whatsappLink } from "@/lib/site";
+import PendingImage from "@/components/PendingImage";
 
 export default function ProductDetail({ product, category, line }: { product: Product; category: Category; line: Line }) {
   const [colorIdx, setColorIdx] = useState(0);
   const [imgIdx, setImgIdx] = useState(0);
   const [size, setSize] = useState(product.sizes?.[0] ?? "");
   const color = product.colors[colorIdx];
-  const image = color.images[imgIdx] ?? color.images[0];
+  const image = color ? color.images[imgIdx] ?? color.images[0] : undefined;
+  const full = product.nameEn ? `${product.name} (${product.nameEn})` : product.name;
 
   const message = [
     `أهلًا ${site.name}، عايزة أطلب:`,
-    `• الموديل: ${product.name} (${product.nameEn})`,
+    `• الموديل: ${full}`,
     `• الكولكشن: ${line.name} — ${line.season}`,
-    `• اللون: ${color.name}`,
+    color && `• اللون: ${color.name}`,
     size && `• المقاس: ${size}`,
     `• اللينك: ${site.url}/products/${product.slug}`,
   ].filter(Boolean).join("\n");
@@ -29,6 +31,9 @@ export default function ProductDetail({ product, category, line }: { product: Pr
     <section className="container-x grid gap-10 lg:grid-cols-2">
       {/* Gallery */}
       <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+        {!color || !image ? (
+          <PendingImage name={product.name} className="aspect-[4/5] rounded-3xl" />
+        ) : (<>
         <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-cream">
           <Image key={image} src={image} alt={`${product.name} - ${color.name}`} fill priority sizes="(max-width:1024px) 100vw, 50vw" className="animate-[fade_.4s_ease] object-cover" />
           {product.badge && <span className="bg-gold absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-bold text-white">{product.badge}</span>}
@@ -53,6 +58,7 @@ export default function ProductDetail({ product, category, line }: { product: Pr
             ))}
           </div>
         </div>
+        </>)}
       </div>
 
       {/* Info */}
@@ -63,13 +69,14 @@ export default function ProductDetail({ product, category, line }: { product: Pr
             <span className="rounded-full bg-cream px-3 py-1 text-xs text-black/60">{line.season}</span>
           </Link>
           <h1 className="mt-4 font-display text-3xl leading-snug text-brand sm:text-4xl">
-            {product.name} <span dir="ltr" className="gold-text tracking-widest">{product.nameEn}</span>
+            {product.name} {product.nameEn && <span dir="ltr" className="gold-text tracking-widest">{product.nameEn}</span>}
           </h1>
+          {site.showPrices && product.price && <p className="mt-2 text-2xl font-bold text-brand">{formatPrice(product.price)}</p>}
           <p className="mt-1 text-sm text-black/50">{category.name}</p>
           <p className="mt-5 leading-8 text-black/70">{product.description}</p>
         </div>
 
-        <div>
+        {color && <div>
           <p className="mb-3 font-bold text-brand">اللون: <span className="font-normal text-black/70">{color.name}</span></p>
           <div className="flex flex-wrap gap-3">
             {product.colors.map((c, i) => (
@@ -78,7 +85,7 @@ export default function ProductDetail({ product, category, line }: { product: Pr
                 style={{ background: c.hex }} />
             ))}
           </div>
-        </div>
+        </div>}
 
         {!!product.sizes?.length && (
           <div>
@@ -104,7 +111,7 @@ export default function ProductDetail({ product, category, line }: { product: Pr
             <tbody>
               <tr className="border-t border-black/5">
                 <th className="w-1/3 px-5 py-3 text-right font-medium text-black/55">الألوان المتاحة</th>
-                <td className="px-5 py-3">{product.colors.map((c) => c.name).join("، ")}</td>
+                <td className="px-5 py-3">{product.colors.length ? product.colors.map((c) => c.name).join("، ") : "بتنزل قريب"}</td>
               </tr>
               <tr className="border-t border-black/5">
                 <th className="px-5 py-3 text-right font-medium text-black/55">المقاسات</th>
@@ -122,7 +129,7 @@ export default function ProductDetail({ product, category, line }: { product: Pr
 
         <div className="rounded-2xl bg-accent-light/50 p-5 text-sm leading-7">
           <b className="text-brand">عايزة الموديل ده بلون أو مقاس مختلف؟</b> تقدري تطلبي تعديل خاص{" "}
-          <Link href={`/contact?model=${encodeURIComponent(`${product.name} (${product.nameEn})`)}#custom`} className="font-bold text-accent underline">من هنا</Link>.
+          <Link href={`/contact?model=${encodeURIComponent(full)}#custom`} className="font-bold text-accent underline">من هنا</Link>.
         </div>
       </div>
     </section>

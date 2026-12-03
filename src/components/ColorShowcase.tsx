@@ -11,7 +11,7 @@ import { WhatsAppIcon } from "./Icons";
 export default function ColorShowcase({ product }: { product: Product }) {
   const [i, setI] = useState(0);
   const color = product.colors[i];
-  const msg = `أهلًا ${site.name}، عايزة أطلب ${product.name} (${product.nameEn}) — اللون: ${color.name}\n${site.url}/products/${product.slug}`;
+  const msg = `أهلًا ${site.name}، عايزة أطلب ${product.name} (${product.nameEn ?? ""}) — اللون: ${color.name}\n${site.url}/products/${product.slug}`;
   return (
     <div className="grid items-center gap-10 lg:grid-cols-2">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl">

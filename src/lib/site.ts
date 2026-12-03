@@ -12,6 +12,8 @@ export const site = {
   phone: "+20 100 000 0000",
   email: "info@imperial-home.com",
   address: "القاهرة، مصر",
+  // إظهار الأسعار على الموقع (الأسعار متسجلة في data.ts)
+  showPrices: false,
   social: {
     facebook: "#",
     instagram: "#",
@@ -32,3 +34,7 @@ export const navLinks = [
   { href: "/traders", label: "للتجار" },
   { href: "/contact", label: "تصميم خاص" },
 ];
+
+export function formatPrice(n: number) {
+  return `${n.toLocaleString("en-US")} ج.م`;
+}

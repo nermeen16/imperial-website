@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import AutoVideo from "@/components/AutoVideo";
 import ColorShowcase from "@/components/ColorShowcase";
-import { categories, lines, products } from "@/lib/data";
+import HeroSlider from "@/components/HeroSlider";
+import ProductRail from "@/components/ProductRail";
+import { categories, heroSlides, lines, products } from "@/lib/data";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -10,52 +12,19 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="bg-ivory-silk relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 opacity-60" style={{ background: "radial-gradient(60% 60% at 85% 20%, #f3e6cc 0%, transparent 70%)" }} />
-        <div className="container-x relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">
-          <div className="space-y-7">
-            <Image src="/brand/imperial-logo.png" alt="Imperial" width={1378} height={184} className="h-auto w-72 sm:w-96" priority />
-            <h1 className="font-display text-4xl leading-[1.4] text-brand sm:text-5xl lg:text-[3.4rem]">
-              فخامة في كل تفصيلة
-              <br />
-              <span className="gold-text">لبيت العروسة</span>
-            </h1>
-            <p className="max-w-xl text-lg leading-8 text-black/65">
-              من 1983 وامبريال بتعمل كل اللي العروسة محتاجاه: كوفرتات، مفارش، ملايات، بطاطين ولحافات. اختاري موديلك ولونه،
-              واطلبيه على الواتساب أو من أقرب تاجر ليكي.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/collections/natalia" className="btn btn-primary">كولكشن الشتا 2027</Link>
-              <Link href="/where-to-buy" className="btn btn-outline text-brand">أقرب تاجر ليكي</Link>
-            </div>
-            <div className="flex gap-10 border-t border-black/10 pt-6">
-              {[
-                ["1983", "سنة التأسيس"],
-                ["2", "خطوط: شتوي وصيفي"],
-                ["27", "محافظة"],
-              ].map(([n, l]) => (
-                <div key={l}>
-                  <p className="font-display text-3xl text-brand">{n}</p>
-                  <p className="text-sm text-black/55">{l}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* HERO SLIDER */}
+      <HeroSlider slides={heroSlides} />
 
-          <div className="relative mx-auto w-full max-w-lg">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl">
-              <Image src="/collections/natalia-winter.webp" alt="ناتاليا — كولكشن الشتا، موديل دولي كحلي" fill priority sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
-            </div>
-            <div className="absolute -bottom-8 -right-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:block">
-              <Image src="/products/dolly/lavender.webp" alt="دولي لافندر" width={320} height={400} className="h-auto w-full" />
-            </div>
-            <div className="absolute -top-5 -left-3 rounded-2xl bg-white px-5 py-3 shadow-lg">
-              <p className="text-xs text-black/50">جديد</p>
-              <p className="font-bold text-brand">شتا 2027</p>
-            </div>
+      {/* WINTER MODELS RAIL */}
+      <section className="container-x pt-20">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">ناتاليا · شتا 2027</p>
+            <h2 className="section-title">موديلات الشتا</h2>
           </div>
+          <Link href="/collections/natalia" className="font-bold text-brand hover:text-accent">كل موديلات ناتاليا ←</Link>
         </div>
+        <ProductRail products={products.filter((p) => p.line === "natalia")} />
       </section>
 
       {/* COLLECTIONS */}

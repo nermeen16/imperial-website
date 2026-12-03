@@ -26,7 +26,7 @@ export default function ProductsBrowser() {
       (p) =>
         (active === "all" || p.category === active) &&
         (line === "all" || p.line === line) &&
-        (!term || p.name.includes(term) || p.nameEn.toLowerCase().includes(term.toLowerCase()) || p.colors.some((c) => c.name.includes(term)))
+        (!term || p.name.includes(term) || (p.nameEn ?? "").toLowerCase().includes(term.toLowerCase()) || p.colors.some((c) => c.name.includes(term)))
     );
   }, [active, line, q]);
 
