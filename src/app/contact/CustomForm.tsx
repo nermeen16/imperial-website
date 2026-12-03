@@ -115,7 +115,7 @@ export default function CustomForm() {
       </div>
       <div className="sm:col-span-2">
         <label className={label} htmlFor="model">الموديل المطلوب / وصفه *</label>
-        <input id="model" name="model" required className="field" defaultValue={params.get("model") ?? ""} placeholder="مثلًا: كود IMP-101 بلون مختلف، أو وصف الموديل اللي في الصورة" />
+        <input id="model" name="model" required className="field" defaultValue={params.get("model") ?? ""} placeholder="مثلًا: موديل دولي بلون مختلف، أو وصف الموديل اللي في الصورة" />
       </div>
       <div>
         <label className={label} htmlFor="color">اللون المطلوب</label>

@@ -25,11 +25,11 @@ export default function Header() {
   return (
     <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-md" : ""}`}>
       <div className="bg-brand text-center text-xs text-accent-light py-2 px-4">
-        منتجات امبريال متاحة عند تجارنا في كل المحافظات — <Link href="/where-to-buy" className="underline">اعرفي أقرب تاجر ليكي</Link>
+        كولكشن 2027 وصل: ناتاليا للشتا وامبريال للصيف — <Link href="/where-to-buy" className="underline">اعرفي أقرب تاجر ليكي</Link>
       </div>
       <div className="container-x flex h-18 items-center justify-between gap-4 py-3">
         <Logo />
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden xl:flex items-center gap-6 text-[15px]">
           {navLinks.map((l) => (
             <Link
               key={l.href}
@@ -43,10 +43,10 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <Link href="/contact#custom" className="btn btn-accent hidden sm:inline-flex !py-2.5 text-sm whitespace-nowrap">
-            اطلبي تصميمك
+            اطلبي تصميمك الخاص
           </Link>
           <button
-            className="lg:hidden rounded-lg p-2 text-brand"
+            className="xl:hidden rounded-lg p-2 text-brand"
             onClick={() => setOpen((v) => !v)}
             aria-label="القائمة"
             aria-expanded={open}
@@ -58,7 +58,7 @@ export default function Header() {
         </div>
       </div>
       {open && (
-        <nav className="lg:hidden border-t border-black/5 bg-white">
+        <nav className="xl:hidden border-t border-black/5 bg-white">
           <div className="container-x flex flex-col py-3">
             {navLinks.map((l) => (
               <Link

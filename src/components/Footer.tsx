@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { categories } from "@/lib/data";
+import { categories, lines } from "@/lib/data";
 import { navLinks, site } from "@/lib/site";
 
 export default function Footer() {
@@ -8,10 +8,16 @@ export default function Footer() {
     <footer className="bg-brand text-white/80 mt-24">
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
-          <Logo light />
+          <Logo className="h-14 w-auto" />
           <p className="text-sm leading-7">{site.description}</p>
         </div>
         <div>
+          <h3 className="mb-4 font-bold text-accent-light">الكولكشنز</h3>
+          <ul className="mb-6 space-y-2 text-sm">
+            {lines.map((l) => (
+              <li key={l.slug}><Link href={`/collections/${l.slug}`} className="hover:text-accent">{l.name} — {l.season}</Link></li>
+            ))}
+          </ul>
           <h3 className="mb-4 font-bold text-accent-light">الأقسام</h3>
           <ul className="space-y-2 text-sm">
             {categories.map((c) => (
@@ -46,7 +52,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/50">
-        © {new Date().getFullYear()} Imperial — جميع الحقوق محفوظة
+        © {new Date().getFullYear()} Imperial · since 1983 — جميع الحقوق محفوظة
       </div>
     </footer>
   );

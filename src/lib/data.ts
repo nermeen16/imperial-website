@@ -1,35 +1,38 @@
 // ============================================================
-//  بيانات المنتجات والتجار — المرحلة الأولى (فرونت بس)
-//  بعدين هنجيبها من الباك إند / لوحة تحكم بدل الملف ده.
-//  لإضافة صور حقيقية: حطي الصور في public/products/...
-//  واكتبي مساراتها في images لكل لون.
+//  بيانات الكولكشنز والمنتجات والتجار
+//  لإضافة موديل جديد: حطي صوره في public/products/<اسم-الموديل>/
+//  وضيفي عنصر جديد في products تحت.
+//  (بعدين هتتنقل للوحة تحكم / باك إند)
 // ============================================================
 
-export type Shape = "bed" | "folded" | "duvet";
-export type Pattern = "plain" | "damask" | "stripes" | "quilted" | "floral";
+export type LineSlug = "natalia" | "imperial";
 
-export type Category = {
-  slug: string;
+export type Line = {
+  slug: LineSlug;
   name: string;
+  nameEn: string;
+  season: string;
+  tagline: string;
   description: string;
-  shape: Shape;
+  logo: string;
+  logoWhite: string;
+  video: string;
+  poster: string;
 };
 
-export type ProductColor = {
-  name: string;
-  hex: string;
-  images?: string[]; // مسارات صور حقيقية (اختياري)
-};
+export type Category = { slug: string; name: string; description: string };
+
+export type ProductColor = { name: string; hex: string; images: string[] };
 
 export type Product = {
   slug: string;
-  code: string; // كود الموديل
   name: string;
-  category: string; // category slug
+  nameEn: string;
+  line: LineSlug;
+  category: string;
   description: string;
-  pattern: Pattern;
   colors: ProductColor[];
-  sizes: string[];
+  sizes?: string[];
   specs: { label: string; value: string }[];
   badge?: string;
   featured?: boolean;
@@ -47,267 +50,72 @@ export type Dealer = {
   lng: number;
 };
 
-export const categories: Category[] = [
-  { slug: "bed-sets", name: "مفارش سرير", description: "أطقم مفارش كاملة بتصميمات كلاسيك ومودرن", shape: "bed" },
-  { slug: "sheets", name: "ملايات", description: "ملايات قطن ناعمة بمقاسات مختلفة", shape: "folded" },
-  { slug: "coverlets", name: "كوفرتات", description: "كوفرتات مبطنة خفيفة لكل المواسم", shape: "bed" },
-  { slug: "blankets", name: "بطاطين", description: "بطاطين دافية وناعمة جدًا", shape: "folded" },
-  { slug: "quilts", name: "لحافات", description: "لحافات بحشو فايبر عالي الجودة", shape: "duvet" },
-  { slug: "bride-sets", name: "أطقم العروسة", description: "باكدجات متكاملة لجهاز العروسة", shape: "bed" },
+export const lines: Line[] = [
+  {
+    slug: "natalia",
+    name: "ناتاليا",
+    nameEn: "NATALIA",
+    season: "كولكشن الشتا 2027",
+    tagline: "Excellency Lasts",
+    description:
+      "خط الشتا من امبريال: قطيفة ناعمة بنقشات بارزة ولمعة هادية، دفا وفخامة لأوضة نومك طول الشتا.",
+    logo: "/brand/natalia-logo.png",
+    logoWhite: "/brand/natalia-logo-white.png",
+    video: "/videos/natalia.mp4",
+    poster: "/collections/natalia-winter.webp",
+  },
+  {
+    slug: "imperial",
+    name: "امبريال",
+    nameEn: "IMPERIAL",
+    season: "كولكشن الصيف 2027",
+    tagline: "Luxury in every detail",
+    description:
+      "خط الصيف من امبريال: خامات خفيفة ومريحة بتصميمات راقية، لنوم أهدى وأحلى في الأيام الحر.",
+    logo: "/brand/imperial-logo.png",
+    logoWhite: "/brand/imperial-logo.png",
+    video: "/videos/imperial.mp4",
+    poster: "/videos/imperial-poster.jpg",
+  },
 ];
+
+export const categories: Category[] = [
+  { slug: "coverlets", name: "كوفرتات", description: "كوفرتات مبطنة بأطقم مخدات متناسقة" },
+  { slug: "bed-sets", name: "مفارش", description: "مفارش سرير كاملة كلاسيك ومودرن" },
+  { slug: "sheets", name: "ملايات", description: "ملايات ناعمة بمقاسات مختلفة" },
+  { slug: "blankets", name: "بطاطين", description: "بطاطين دافية وناعمة" },
+  { slug: "quilts", name: "لحافات", description: "لحافات بحشو عالي الجودة" },
+  { slug: "bride-sets", name: "أطقم العروسة", description: "باكدجات متكاملة لجهاز العروسة" },
+];
+
+const dolly = (c: string) => `/products/dolly/${c}.webp`;
 
 export const products: Product[] = [
   {
-    slug: "royal-damask-bed-set",
-    code: "IMP-101",
-    name: "مفرش رويال داماسك",
-    category: "bed-sets",
-    description:
-      "مفرش فاخر بنقشة داماسك كلاسيك مطرزة، بيدي أوضة النوم لمسة ملكية. الطقم كامل ومناسب جدًا لجهاز العروسة.",
-    pattern: "damask",
-    colors: [
-      { name: "ذهبي", hex: "#c9a66b" },
-      { name: "أوف وايت", hex: "#ece3d3" },
-      { name: "نبيتي", hex: "#7a2e3a" },
-      { name: "رمادي", hex: "#8d8f94" },
-    ],
-    sizes: ["240 × 260 سم"],
-    specs: [
-      { label: "الخامة", value: "جاكار قطن مخلوط" },
-      { label: "عدد القطع", value: "7 قطع" },
-      { label: "محتوى الطقم", value: "مفرش، 2 كيس مخدة كبير، 2 خدادية، 2 مخدة ديكور" },
-      { label: "الغسيل", value: "غسيل هادئ 30°" },
-      { label: "بلد الصنع", value: "مصر" },
-    ],
-    badge: "الأكثر طلبًا",
-    featured: true,
-  },
-  {
-    slug: "luna-quilted-coverlet",
-    code: "IMP-205",
-    name: "كوفرتة لونا مبطنة",
+    slug: "dolly",
+    name: "موديل دولي",
+    nameEn: "DOLLY",
+    line: "natalia",
     category: "coverlets",
-    description: "كوفرتة مبطنة بخياطة كاروهات ناعمة، خفيفة ودافية في نفس الوقت، تنفع صيف وشتا.",
-    pattern: "quilted",
+    description:
+      "كوفرتة شتوي من قطيفة ناعمة بنقشة بارزة، مع أكياس مخدات بتصميمين: مقلّم بلمعة معدنية، ومنقوش بزخارف هندسية. موديل دولي من كولكشن ناتاليا شتا 2027 — متاح بخمس ألوان.",
     colors: [
-      { name: "بيج", hex: "#d8c3a5" },
-      { name: "سماوي", hex: "#9bb7cf" },
-      { name: "روز", hex: "#d9a5a7" },
-      { name: "زيتي", hex: "#6f7a5a" },
+      { name: "كحلي", hex: "#253c74", images: [dolly("navy"), "/collections/natalia-winter.webp"] },
+      { name: "لافندر", hex: "#a493ad", images: [dolly("lavender")] },
+      { name: "سيلفر", hex: "#a6a7ab", images: [dolly("silver")] },
+      { name: "موكا", hex: "#a2967f", images: [dolly("mocha")] },
+      { name: "رمادي × برونزي", hex: "#6e6765", images: [dolly("charcoal")] },
     ],
-    sizes: ["220 × 240 سم", "240 × 260 سم"],
+    // TODO: أكدي المواصفات والمقاسات الحقيقية
     specs: [
-      { label: "الخامة", value: "مايكروفايبر مبطن" },
-      { label: "عدد القطع", value: "3 قطع" },
-      { label: "الحشو", value: "فايبر 150 جم" },
-      { label: "الغسيل", value: "يغسل في الغسالة" },
-    ],
-    featured: true,
-  },
-  {
-    slug: "cotton-stripe-sheet",
-    code: "IMP-310",
-    name: "ملاية قطن سترايب",
-    category: "sheets",
-    description: "ملاية قطن 100% بخطوط ساتان رفيعة، ناعمة على الجلد وبتستحمل الغسيل الكتير.",
-    pattern: "stripes",
-    colors: [
-      { name: "أبيض", hex: "#f4f1ea" },
-      { name: "كحلي", hex: "#2c3a5a" },
-      { name: "موف", hex: "#9c86a8" },
-      { name: "بيج", hex: "#d9c7a7" },
-      { name: "رمادي", hex: "#a3a5a8" },
-    ],
-    sizes: ["160 × 240 سم", "240 × 260 سم", "280 × 280 سم"],
-    specs: [
-      { label: "الخامة", value: "قطن مصري 100%" },
-      { label: "الكثافة", value: "300 فتلة" },
-      { label: "محتوى الطقم", value: "ملاية + 2 كيس مخدة" },
-      { label: "الغسيل", value: "حتى 40°" },
-    ],
-    featured: true,
-  },
-  {
-    slug: "velvet-touch-blanket",
-    code: "IMP-412",
-    name: "بطانية فيلفت تاتش",
-    category: "blankets",
-    description: "بطانية ناعمة جدًا بملمس قطيفة، تقيلة ودافية ومش بتوبّر.",
-    pattern: "plain",
-    colors: [
-      { name: "كاميل", hex: "#b98c5f" },
-      { name: "كحلي", hex: "#26324d" },
-      { name: "رمادي فاتح", hex: "#b8b8b8" },
-      { name: "نبيتي", hex: "#6e2a35" },
-    ],
-    sizes: ["200 × 220 سم", "220 × 240 سم"],
-    specs: [
-      { label: "الخامة", value: "بوليستر فلانيل" },
-      { label: "الوزن", value: "4 كجم" },
-      { label: "الطبقات", value: "طبقتين" },
-      { label: "الغسيل", value: "غسيل هادئ" },
-    ],
-    badge: "جديد",
-    featured: true,
-  },
-  {
-    slug: "cloud-fiber-quilt",
-    code: "IMP-520",
-    name: "لحاف كلاود فايبر",
-    category: "quilts",
-    description: "لحاف خفيف كأنه سحابة، حشو فايبر سيليكون بيرجع لشكله وما بيتكتلش.",
-    pattern: "quilted",
-    colors: [
-      { name: "أبيض", hex: "#f3f1ec" },
-      { name: "سكري", hex: "#ebe0c9" },
-    ],
-    sizes: ["160 × 220 سم", "220 × 240 سم"],
-    specs: [
-      { label: "الخامة الخارجية", value: "قطن 100%" },
-      { label: "الحشو", value: "فايبر سيليكون 400 جم/م²" },
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "الخامة", value: "قطيفة بنقشة بارزة (Embossed velvet)" },
+      { label: "محتوى الطقم", value: "كوفرتة + أكياس مخدات بتصميمين" },
       { label: "الموسم", value: "شتوي" },
-      { label: "الغسيل", value: "يغسل في الغسالة" },
+      { label: "تصميم", value: "Imperial — since 1983" },
     ],
+    badge: "جديد 2027",
     featured: true,
-  },
-  {
-    slug: "princess-bride-set",
-    code: "IMP-601",
-    name: "طقم برينسيس للعروسة",
-    category: "bride-sets",
-    description:
-      "باكدج العروسة الكامل: مفرش مطرز، ملايتين، كوفرتة، وبطانية — كله متناسق مع بعضه في الألوان.",
-    pattern: "floral",
-    colors: [
-      { name: "أوف وايت × ذهبي", hex: "#e9dfcc" },
-      { name: "بينك", hex: "#e3b5b8" },
-      { name: "بيبي بلو", hex: "#b7cbe0" },
-    ],
-    sizes: ["240 × 260 سم"],
-    specs: [
-      { label: "محتوى الباكدج", value: "مفرش 7 قطع + 2 ملاية + كوفرتة + بطانية" },
-      { label: "الخامة", value: "جاكار وقطن" },
-      { label: "التغليف", value: "شنطة هدايا فاخرة" },
-      { label: "إمكانية التعديل", value: "متاح تعديل الألوان حسب الطلب" },
-    ],
-    badge: "عرض العروسة",
-    featured: true,
-  },
-  {
-    slug: "marble-bed-set",
-    code: "IMP-115",
-    name: "مفرش ماربل مودرن",
-    category: "bed-sets",
-    description: "تصميم مودرن بخطوط بسيطة وألوان هادية، مناسب للأوض العصرية.",
-    pattern: "stripes",
-    colors: [
-      { name: "رمادي × أبيض", hex: "#c5c6c8" },
-      { name: "بيج × بني", hex: "#c9b08f" },
-      { name: "أخضر زيتي", hex: "#7c8565" },
-    ],
-    sizes: ["240 × 260 سم"],
-    specs: [
-      { label: "الخامة", value: "ساتان قطن" },
-      { label: "عدد القطع", value: "6 قطع" },
-      { label: "الغسيل", value: "غسيل هادئ 30°" },
-    ],
-  },
-  {
-    slug: "rose-garden-coverlet",
-    code: "IMP-221",
-    name: "كوفرتة روز جاردن",
-    category: "coverlets",
-    description: "كوفرتة بطبعة ورد ناعمة ورومانسية، مثالية لأوضة العروسة.",
-    pattern: "floral",
-    colors: [
-      { name: "روز", hex: "#e1b4b4" },
-      { name: "أوف وايت", hex: "#efe7da" },
-      { name: "لافندر", hex: "#b9a9cc" },
-    ],
-    sizes: ["220 × 240 سم"],
-    specs: [
-      { label: "الخامة", value: "قطن مطبوع" },
-      { label: "عدد القطع", value: "3 قطع" },
-      { label: "الحشو", value: "فايبر خفيف" },
-    ],
-  },
-  {
-    slug: "satin-plain-sheet",
-    code: "IMP-325",
-    name: "ملاية ساتان سادة",
-    category: "sheets",
-    description: "ملاية ساتان لامعة بلمسة فندقية، متاحة بألوان كتير.",
-    pattern: "plain",
-    colors: [
-      { name: "شامبين", hex: "#d8c29b" },
-      { name: "فضي", hex: "#c2c4c8" },
-      { name: "نبيتي", hex: "#74303c" },
-      { name: "كحلي", hex: "#243050" },
-      { name: "أبيض", hex: "#f5f3ee" },
-    ],
-    sizes: ["240 × 260 سم", "280 × 280 سم"],
-    specs: [
-      { label: "الخامة", value: "ساتان قطن" },
-      { label: "محتوى الطقم", value: "ملاية + 4 كيس مخدة" },
-    ],
-  },
-  {
-    slug: "imperial-mink-blanket",
-    code: "IMP-430",
-    name: "بطانية امبريال منك",
-    category: "blankets",
-    description: "بطانية منك كوري فاخرة بنقشة بارزة، تقيلة جدًا ودافية.",
-    pattern: "damask",
-    colors: [
-      { name: "بني", hex: "#7b5a43" },
-      { name: "بيج", hex: "#cdb596" },
-      { name: "رمادي", hex: "#8a8b8f" },
-    ],
-    sizes: ["220 × 240 سم"],
-    specs: [
-      { label: "الخامة", value: "منك كوري" },
-      { label: "الوزن", value: "6 كجم" },
-      { label: "الطبقات", value: "طبقتين" },
-    ],
-    badge: "جديد",
-  },
-  {
-    slug: "summer-light-quilt",
-    code: "IMP-535",
-    name: "لحاف صيفي لايت",
-    category: "quilts",
-    description: "لحاف خفيف للصيف وأوقات التكييف، خامة بتهوّي.",
-    pattern: "quilted",
-    colors: [
-      { name: "أبيض", hex: "#f4f2ed" },
-      { name: "سماوي", hex: "#bcd0e0" },
-      { name: "بيج", hex: "#e2d2b8" },
-    ],
-    sizes: ["160 × 220 سم", "220 × 240 سم"],
-    specs: [
-      { label: "الخامة", value: "مايكروفايبر" },
-      { label: "الحشو", value: "فايبر 200 جم/م²" },
-      { label: "الموسم", value: "صيفي" },
-    ],
-  },
-  {
-    slug: "queen-bride-set",
-    code: "IMP-610",
-    name: "طقم كوين للعروسة",
-    category: "bride-sets",
-    description: "باكدج فاخر بتطريز يدوي، فيه كل اللي محتاجاه أوضة النوم من أول يوم.",
-    pattern: "damask",
-    colors: [
-      { name: "ذهبي", hex: "#c7a467" },
-      { name: "فضي", hex: "#bfc1c6" },
-      { name: "شامبين", hex: "#dcc7a3" },
-    ],
-    sizes: ["240 × 260 سم"],
-    specs: [
-      { label: "محتوى الباكدج", value: "مفرش 10 قطع + 3 ملايات + لحاف + بطانية" },
-      { label: "الخامة", value: "جاكار مطرز" },
-      { label: "التغليف", value: "شنطة هدايا فاخرة" },
-    ],
   },
 ];
 
@@ -336,3 +144,7 @@ export const allGovernorates = [
   "كفر الشيخ", "دمياط", "بورسعيد", "الإسماعيلية", "السويس", "الفيوم", "بني سويف", "المنيا", "أسيوط",
   "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر", "الوادي الجديد", "مطروح", "شمال سيناء", "جنوب سيناء",
 ];
+
+export function getLine(slug: string) {
+  return lines.find((l) => l.slug === slug);
+}

@@ -4,9 +4,9 @@ export const site = {
   nameEn: "IMPERIAL",
   // دومين الموقع بعد الرفع على Vercel
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://imperial.vercel.app",
-  tagline: "كل اللي العروسة محتاجاه لبيتها",
+  tagline: "Luxury in every detail — since 1983",
   description:
-    "امبريال للمفروشات: مفارش، ملايات، كوفرتات، بطاطين ولحافات بجودة عالية — متاحة عند تجارنا في كل المحافظات.",
+    "امبريال للمفروشات منذ 1983: كوفرتات، مفارش، ملايات، بطاطين ولحافات — كل اللي العروسة محتاجاه، متاح عند تجارنا في كل المحافظات.",
   // رقم الواتساب بالصيغة الدولية بدون + أو مسافات
   whatsapp: "201000000000",
   phone: "+20 100 000 0000",
@@ -25,8 +25,10 @@ export function whatsappLink(message: string, number: string = site.whatsapp) {
 
 export const navLinks = [
   { href: "/", label: "الرئيسية" },
-  { href: "/products", label: "المنتجات" },
+  { href: "/collections/natalia", label: "ناتاليا · شتوي" },
+  { href: "/collections/imperial", label: "امبريال · صيفي" },
+  { href: "/products", label: "كل المنتجات" },
   { href: "/where-to-buy", label: "أقرب تاجر" },
   { href: "/traders", label: "للتجار" },
-  { href: "/contact", label: "تصميم خاص وتواصل" },
+  { href: "/contact", label: "تصميم خاص" },
 ];

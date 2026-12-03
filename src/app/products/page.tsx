@@ -11,7 +11,7 @@ export default function ProductsPage() {
         <div className="container-x">
           <p className="eyebrow">منتجات امبريال</p>
           <h1 className="section-title">كل المنتجات</h1>
-          <p className="mt-2 text-black/60">اختاري القسم، ودوسي على أي منتج عشان تشوفي ألوانه ومواصفاته.</p>
+          <p className="mt-2 text-black/60">اختاري الكولكشن والقسم، ودوسي على أي موديل عشان تشوفي ألوانه ومواصفاته.</p>
         </div>
       </section>
       <Suspense fallback={<div className="container-x py-20 text-center">جاري التحميل…</div>}>

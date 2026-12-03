@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 /*
-  ألوان البراند — غيّري القيم هنا بس وكل السايت هيتغير.
-  (مؤقتة لحد ما نحط ألوان لوجو امبريال الرسمية)
+  ألوان البراند — مأخوذة من لوجو امبريال (الذهبي) وكولكشن ناتاليا (الكحلي).
+  غيّري القيم هنا بس وكل السايت هيتغير.
 */
 :root {
-  --brand: #1f2a44;        /* اللون الأساسي (كحلي) */
-  --brand-dark: #141c30;
-  --accent: #b8925a;       /* اللون الذهبي */
-  --accent-light: #e9dcc5;
-  --cream: #faf7f2;        /* خلفية فاتحة */
+  --brand: #1d2d50;        /* كحلي (من كولكشن ناتاليا) */
+  --brand-dark: #121d36;
+  --accent: #d69a35;       /* ذهبي اللوجو */
+  --accent-light: #f3e6cc;
+  --cream: #fbf8f2;        /* خلفية فاتحة */
   --ink: #2b2b2b;
 }
 
@@ -51,7 +51,7 @@ body {
 }
 .btn-primary { background: var(--brand); color: #fff; }
 .btn-primary:hover { background: var(--brand-dark); }
-.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent { background: linear-gradient(90deg, #efbd52, #e0942f); color: #fff; }
 .btn-accent:hover { filter: brightness(.93); }
 .btn-outline { border: 1.5px solid currentColor; }
 .btn-outline:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
@@ -75,6 +75,13 @@ body {
   color: var(--brand);
   line-height: 1.3;
 }
+.gold-text {
+  background: linear-gradient(90deg, #f2c45a, #e39a33);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-gold { background: linear-gradient(90deg, #efbd52, #e0942f); }
 .eyebrow {
   color: var(--accent);
   font-weight: 700;
