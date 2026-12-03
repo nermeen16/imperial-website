@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# موقع امبريال للمفروشات — المرحلة الأولى (Frontend)
 
-## Getting Started
+Next.js 15 + Tailwind CSS 4 — عربي RTL — جاهز للرفع على Vercel.
 
-First, run the development server:
-
+## التشغيل
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## الصفحات
+| الصفحة | المسار |
+|---|---|
+| الرئيسية | `/` |
+| المنتجات (فلترة بالقسم + بحث) | `/products` |
+| تفاصيل المنتج (ألوان، مقاسات، مواصفات، طلب واتساب) | `/products/[slug]` |
+| أقرب تاجر (محافظة + بحث + موقعي) | `/where-to-buy` |
+| للتجار (فورم تسجيل → واتساب) | `/traders` |
+| تصميم خاص وتواصل (فورم + رفع صور + اسم التاجر) | `/contact` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## تعديل المحتوى
+- **رقم الواتساب، التليفون، الإيميل، السوشيال:** `src/lib/site.ts`
+- **المنتجات والأقسام والتجار:** `src/lib/data.ts`
+- **ألوان البراند:** أول السطور في `src/app/globals.css`
+- **اللوجو:** حطي `public/logo.svg` وخلّي `USE_IMAGE_LOGO = true` في `src/components/Logo.tsx`
+- **صور المنتجات:** حطيها في `public/products/` واكتبي مساراتها في `images` لكل لون في `data.ts`
+  (لحد ما الصور تتحط، الموقع بيعرض رسومات بلون ونقشة كل منتج).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## المرحلة الجاية (Backend)
+- فورم التصميم الخاص: `src/lib/requests.ts` — دلوقتي بيحاكي الإرسال بس.
+  محتاج API route + قاعدة بيانات + رفع الصور (Vercel Blob مثلًا) + إشعار للإدارة والتاجر.
+- لوحة تحكم لإضافة المنتجات والتجار بدل ملف `data.ts`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## الرفع على Vercel
+ارفعي المشروع على GitHub واعمليله Import من Vercel — مش محتاج أي إعدادات.
+اختياري: `NEXT_PUBLIC_SITE_URL` = دومين الموقع (بيتحط في رسالة الواتساب).

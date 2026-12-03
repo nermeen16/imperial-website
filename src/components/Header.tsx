@@ -1,0 +1,77 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import Logo from "./Logo";
+import { navLinks } from "@/lib/site";
+
+
+export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 10);
+    on();
+    window.addEventListener("scroll", on);
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  return (
+    <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-md" : ""}`}>
+      <div className="bg-brand text-center text-xs text-accent-light py-2 px-4">
+        منتجات امبريال متاحة عند تجارنا في كل المحافظات — <Link href="/where-to-buy" className="underline">اعرفي أقرب تاجر ليكي</Link>
+      </div>
+      <div className="container-x flex h-18 items-center justify-between gap-4 py-3">
+        <Logo />
+        <nav className="hidden lg:flex items-center gap-7">
+          {navLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`relative py-1 font-medium transition-colors hover:text-accent ${isActive(l.href) ? "text-accent" : "text-brand"}`}
+            >
+              {l.label}
+              {isActive(l.href) && <span className="absolute -bottom-1 right-0 left-0 h-0.5 bg-accent rounded" />}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <Link href="/contact#custom" className="btn btn-accent hidden sm:inline-flex !py-2.5 text-sm whitespace-nowrap">
+            اطلبي تصميمك
+          </Link>
+          <button
+            className="lg:hidden rounded-lg p-2 text-brand"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="القائمة"
+            aria-expanded={open}
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav className="lg:hidden border-t border-black/5 bg-white">
+          <div className="container-x flex flex-col py-3">
+            {navLinks.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`py-3 border-b border-black/5 last:border-0 font-medium ${isActive(l.href) ? "text-accent" : "text-brand"}`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
