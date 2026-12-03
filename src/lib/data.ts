@@ -73,9 +73,9 @@ export const lines: Line[] = [
     description:
       "خط الصيف من امبريال: خامات خفيفة ومريحة بتصميمات راقية، لنوم أهدى وأحلى في الأيام الحر.",
     logo: "/brand/imperial-logo.png",
-    logoWhite: "/brand/imperial-logo.png",
+    logoWhite: "/brand/imperial-logo-white.png",
     video: "/videos/imperial.mp4",
-    poster: "/videos/imperial-poster.jpg",
+    poster: "/videos/imperial-poster.jpg", // صورة كارت الكولكشن
   },
 ];
 

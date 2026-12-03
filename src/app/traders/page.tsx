@@ -13,11 +13,11 @@ const benefits = [
 export default function TradersPage() {
   return (
     <>
-      <section className="bg-brand py-16 text-white">
+      <section className="bg-gold-deep py-16">
         <div className="container-x max-w-3xl">
-          <p className="eyebrow">شراكة امبريال</p>
+          <p className="text-sm font-bold text-accent-light">شراكة امبريال</p>
           <h1 className="font-display text-4xl leading-snug sm:text-5xl">كن تاجر معتمد لامبريال</h1>
-          <p className="mt-4 text-lg leading-8 text-white/75">
+          <p className="mt-4 text-lg leading-8 text-white/85">
             انضم لشبكة تجار امبريال في كل محافظات مصر، ووفّر لعملائك منتجات جهاز العروسة بجودة عالية.
           </p>
         </div>

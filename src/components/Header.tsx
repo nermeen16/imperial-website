@@ -24,7 +24,7 @@ export default function Header() {
 
   return (
     <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-md" : ""}`}>
-      <div className="bg-brand text-center text-xs text-accent-light py-2 px-4">
+      <div className="bg-gold-deep text-center text-xs py-2 px-4">
         كولكشن 2027 وصل: ناتاليا للشتا وامبريال للصيف — <Link href="/where-to-buy" className="underline">اعرفي أقرب تاجر ليكي</Link>
       </div>
       <div className="container-x flex h-18 items-center justify-between gap-4 py-3">

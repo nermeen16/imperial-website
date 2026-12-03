@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import AutoVideo from "@/components/AutoVideo";
 import ProductCard from "@/components/ProductCard";
 import { WhatsAppIcon } from "@/components/Icons";
 import { getLine, lines, products } from "@/lib/data";
@@ -24,25 +23,15 @@ export default async function CollectionPage({ params }: Params) {
   if (!line) notFound();
   const items = products.filter((p) => p.line === line.slug);
   const other = lines.find((l) => l.slug !== line.slug)!;
-  const winter = line.slug === "natalia";
 
   return (
     <>
-      <section className={winter ? "bg-brand text-white" : "bg-cream"}>
-        <div className="container-x grid items-center gap-10 py-14 lg:grid-cols-[1fr_420px]">
-          <div className="space-y-6">
-            <span className={`inline-block rounded-full px-4 py-1.5 text-sm ${winter ? "bg-white/10" : "bg-white"}`}>{line.season}</span>
-            <Image src={winter ? line.logoWhite : line.logo} alt={line.nameEn} width={500} height={150} className="h-20 w-auto sm:h-24" priority />
-            <h1 className="font-display text-3xl leading-snug sm:text-4xl">كولكشن {line.name} — {winter ? "دفا وفخامة طول الشتا" : "خفة وراحة طول الصيف"}</h1>
-            <p className={`max-w-xl text-lg leading-8 ${winter ? "text-white/75" : "text-black/65"}`}>{line.description}</p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#models" className="btn btn-accent">شوفي الموديلات</a>
-              <Link href="/where-to-buy" className={`btn btn-outline ${winter ? "text-white" : "text-brand"}`}>أقرب تاجر</Link>
-            </div>
-          </div>
-          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/10">
-            <AutoVideo src={line.video} poster={winter ? "/videos/natalia-poster.jpg" : line.poster} label={`فيديو ${line.name}`} className="aspect-[4/5] h-full w-full object-cover" />
-          </div>
+      <section className="bg-ivory-silk relative overflow-hidden">
+        <div className="container-x flex min-h-[260px] flex-col items-center justify-center gap-5 py-16 sm:min-h-[340px]">
+          <span className="h-px w-24 bg-gradient-to-l from-transparent via-accent to-transparent" />
+          <h1 className="sr-only">كولكشن {line.name} — {line.season}</h1>
+          <Image src={line.logo} alt={line.nameEn} width={1378} height={184} priority className="h-auto w-[min(80vw,560px)]" />
+          <span className="h-px w-24 bg-gradient-to-l from-transparent via-accent to-transparent" />
         </div>
       </section>
 

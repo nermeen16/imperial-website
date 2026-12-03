@@ -30,7 +30,7 @@ export default function ContactPage() {
         </div>
 
         <aside className="space-y-5">
-          <div className="rounded-3xl bg-brand p-7 text-white">
+          <div className="rounded-3xl bg-gold-deep p-7">
             <h3 className="font-display text-xl">إزاي بيمشي الطلب؟</h3>
             <ol className="mt-4 space-y-4 text-sm leading-6 text-white/80">
               {[
@@ -40,7 +40,7 @@ export default function ContactPage() {
                 "التاجر بيتواصل معاكي وتستلمي منه.",
               ].map((s, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold">{i + 1}</span>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-brand text-xs font-bold">{i + 1}</span>
                   {s}
                 </li>
               ))}
