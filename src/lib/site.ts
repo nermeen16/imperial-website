@@ -3,7 +3,7 @@ export const site = {
   name: "امبريال",
   nameEn: "IMPERIAL",
   // دومين الموقع بعد الرفع على Vercel
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://imperial.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://imperial-website-ten.vercel.app",
   tagline: "Luxury in every detail — since 1983",
   description:
     "امبريال للمفروشات منذ 1983: كوفرتات، مفارش، ملايات، بطاطين ولحافات — كل اللي العروسة محتاجاه، متاح عند تجارنا في كل المحافظات.",
