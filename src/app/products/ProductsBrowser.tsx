@@ -39,7 +39,7 @@ export default function ProductsBrowser() {
           <button
             key={l.slug}
             onClick={() => setParam("line", l.slug)}
-            className={`rounded-full px-5 py-2 text-sm font-bold transition ${line === l.slug ? "bg-brand text-white shadow" : "text-brand hover:text-accent"}`}
+            className={`whitespace-nowrap rounded-full px-3 py-2 text-xs font-bold transition sm:px-5 sm:text-sm ${line === l.slug ? "bg-brand text-white shadow" : "text-brand hover:text-accent"}`}
           >
             {l.name}
           </button>
