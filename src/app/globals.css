@@ -104,5 +104,11 @@ body {
 
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
+/* top announcement ticker: RTL, text enters from the left like Arabic news tickers */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(50%); } }
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

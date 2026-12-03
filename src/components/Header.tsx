@@ -24,8 +24,20 @@ export default function Header() {
 
   return (
     <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-md" : ""}`}>
-      <div className="bg-gold-deep text-center text-xs py-2 px-4">
-        كولكشن 2027 وصل: ناتاليا للشتا وامبريال للصيف — <Link href="/where-to-buy" className="underline">اعرفي أقرب تاجر ليكي</Link>
+      <div className="bg-gold-deep marquee overflow-hidden py-2 text-xs sm:text-[13px]">
+        <div className="marquee-track flex w-max">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0" aria-hidden={copy === 1}>
+              {[0, 1, 2, 3].map((i) => (
+                <span key={i} className="flex items-center whitespace-nowrap px-8">
+                  كولكشن 2027 وصل: ناتاليا للشتا وامبريال للصيف —&nbsp;
+                  <Link href="/where-to-buy" tabIndex={copy === 1 ? -1 : undefined} className="font-bold underline underline-offset-2">اعرفي أقرب تاجر ليكي</Link>
+                  <span className="mr-16 text-accent-light">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
       <div className="container-x flex h-18 items-center justify-between gap-4 py-3">
         <Logo />
