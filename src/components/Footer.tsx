@@ -41,7 +41,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr" className="hover:text-white hover:underline">{site.phone}</a></li>
             {site.email && <li><a href={`mailto:${site.email}`} className="hover:text-white hover:underline">{site.email}</a></li>}
-            <li>{site.address}</li>
+            <li><a href={site.mapUrl} target="_blank" rel="noreferrer" className="leading-6 hover:text-white hover:underline">{site.address}</a></li>
           </ul>
           <div className="mt-5 flex gap-3">
             {[

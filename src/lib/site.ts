@@ -12,7 +12,8 @@ export const site = {
   phone: "+20 111 185 0006",
   // سيبيه فاضي لحد ما يبقى فيه إيميل رسمي — مش هيظهر على الموقع
   email: "",
-  address: "القاهرة، مصر",
+  address: "المحلة الكبرى – ميدان الزراعة – المستشار، شارع الغزلاوي",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("شارع الغزلاوي، ميدان الزراعة، المحلة الكبرى، الغربية، مصر"),
   // إظهار الأسعار على الموقع (الأسعار متسجلة في data.ts)
   showPrices: false,
   social: {

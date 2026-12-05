@@ -54,7 +54,7 @@ export default function ContactPage() {
             <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 hover:text-accent">
               <PhoneIcon /> <span dir="ltr">{site.phone}</span>
             </a>
-            <p className="flex items-center gap-3"><PinIcon /> {site.address}</p>
+            <a href={site.mapUrl} target="_blank" rel="noreferrer" className="flex items-start gap-3 leading-6 hover:text-accent"><span className="mt-0.5 shrink-0"><PinIcon /></span> {site.address}</a>
             {site.email && <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-accent">✉ {site.email}</a>}
             <a href={site.social.facebook} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-accent"><FacebookIcon /> فيسبوك: Imperial Bed</a>
             <a href={site.social.instagram} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-accent"><InstagramIcon /> إنستجرام: imperial.eg1</a>
