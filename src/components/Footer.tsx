@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { categories, lines } from "@/lib/data";
-import { navLinks, site } from "@/lib/site";
+import { navLinks, site, whatsappLink } from "@/lib/site";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./Icons";
 
 export default function Footer() {
   return (
@@ -38,14 +39,18 @@ export default function Footer() {
         <div>
           <h3 className="mb-4 font-bold text-white">تواصل معانا</h3>
           <ul className="space-y-2 text-sm">
-            <li dir="ltr" className="text-right">{site.phone}</li>
-            <li>{site.email}</li>
+            <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr" className="hover:text-white hover:underline">{site.phone}</a></li>
+            {site.email && <li><a href={`mailto:${site.email}`} className="hover:text-white hover:underline">{site.email}</a></li>}
             <li>{site.address}</li>
           </ul>
           <div className="mt-5 flex gap-3">
-            {Object.entries(site.social).map(([k, href]) => (
-              <a key={k} href={href} className="rounded-full border border-white/20 px-3 py-1 text-xs capitalize hover:bg-white hover:text-brand" target="_blank" rel="noreferrer">
-                {k}
+            {[
+              { href: whatsappLink(`أهلًا ${site.name}`), label: "واتساب", icon: <WhatsAppIcon size={18} /> },
+              { href: site.social.facebook, label: "فيسبوك", icon: <FacebookIcon /> },
+              { href: site.social.instagram, label: "إنستجرام", icon: <InstagramIcon /> },
+            ].map((s) => (
+              <a key={s.label} href={s.href} aria-label={s.label} title={s.label} className="grid h-10 w-10 place-items-center rounded-full border border-white/25 transition hover:bg-white hover:text-brand" target="_blank" rel="noreferrer">
+                {s.icon}
               </a>
             ))}
           </div>

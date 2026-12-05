@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import CustomForm from "./CustomForm";
-import { PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
+import { PhoneIcon, PinIcon, WhatsAppIcon, FacebookIcon, InstagramIcon } from "@/components/Icons";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = { title: "تصميم خاص وتواصل" };
@@ -55,7 +55,9 @@ export default function ContactPage() {
               <PhoneIcon /> <span dir="ltr">{site.phone}</span>
             </a>
             <p className="flex items-center gap-3"><PinIcon /> {site.address}</p>
-            <p className="flex items-center gap-3">✉ {site.email}</p>
+            {site.email && <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-accent">✉ {site.email}</a>}
+            <a href={site.social.facebook} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-accent"><FacebookIcon /> فيسبوك: Imperial Bed</a>
+            <a href={site.social.instagram} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-accent"><InstagramIcon /> إنستجرام: imperial.eg1</a>
           </div>
         </aside>
       </section>

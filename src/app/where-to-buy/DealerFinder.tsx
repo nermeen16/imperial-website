@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { dealers, governorates, isMobile, whatsappOf } from "@/lib/dealers";
-import { PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
+import { FacebookIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { whatsappLink } from "@/lib/site";
 
 function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
@@ -25,14 +25,6 @@ const rows = dealers.flatMap((d) =>
     phones: br.phones ?? d.phones,
   }))
 );
-
-function FacebookIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5H16.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" />
-    </svg>
-  );
-}
 
 export default function DealerFinder() {
   const [gov, setGov] = useState("all");
@@ -113,7 +105,7 @@ export default function DealerFinder() {
                 {call && <a href={`tel:${call}`} className="btn btn-outline !px-2 !py-2 text-brand"><PhoneIcon size={16} /> اتصال</a>}
                 {wa && <a href={whatsappLink(`أهلًا ${d.name}، شفت منتجات امبريال على الموقع وعايزة أستفسر`, `2${wa}`)} target="_blank" rel="noreferrer" className="btn btn-whatsapp !px-2 !py-2"><WhatsAppIcon size={16} /> واتساب</a>}
                 <a href={map} target="_blank" rel="noreferrer" className="btn btn-primary !px-2 !py-2"><PinIcon size={16} /> الخريطة</a>
-                {d.facebook && <a href={d.facebook} target="_blank" rel="noreferrer" className="btn !bg-[#1877f2] !px-2 !py-2 text-white"><FacebookIcon /> فيسبوك</a>}
+                {d.facebook && <a href={d.facebook} target="_blank" rel="noreferrer" className="btn !bg-[#1877f2] !px-2 !py-2 text-white"><FacebookIcon size={16} /> فيسبوك</a>}
               </div>
             </article>
           );

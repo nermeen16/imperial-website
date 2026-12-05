@@ -8,16 +8,16 @@ export const site = {
   description:
     "امبريال للمفروشات منذ 1983: كوفرتات، مفارش، ملايات، بطاطين ولحافات — كل اللي العروسة محتاجاه، متاح عند تجارنا في كل المحافظات.",
   // رقم الواتساب بالصيغة الدولية بدون + أو مسافات
-  whatsapp: "201000000000",
-  phone: "+20 100 000 0000",
-  email: "info@imperial-home.com",
+  whatsapp: "201111850006",
+  phone: "+20 111 185 0006",
+  // سيبيه فاضي لحد ما يبقى فيه إيميل رسمي — مش هيظهر على الموقع
+  email: "",
   address: "القاهرة، مصر",
   // إظهار الأسعار على الموقع (الأسعار متسجلة في data.ts)
   showPrices: false,
   social: {
-    facebook: "#",
-    instagram: "#",
-    tiktok: "#",
+    facebook: "https://www.facebook.com/imperialbed",
+    instagram: "https://www.instagram.com/imperial.eg1",
   },
 };
 
