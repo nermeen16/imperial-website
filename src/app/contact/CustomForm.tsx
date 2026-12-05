@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { allGovernorates, categories, dealers } from "@/lib/data";
+import { allGovernorates, categories } from "@/lib/data";
+import { dealers, governorates } from "@/lib/dealers";
 import { submitCustomRequest } from "@/lib/requests";
 
 const MAX_IMAGES = 4;
@@ -154,7 +155,16 @@ export default function CustomForm() {
         <label className={label} htmlFor="dealer">اسم التاجر اللي عرفتينا من عنده *</label>
         <select id="dealer" className="field" value={dealer} onChange={(e) => setDealer(e.target.value)} required>
           <option value="" disabled>اختاري التاجر</option>
-          {dealers.map((d) => <option key={d.id} value={d.name}>{d.name} — {d.city}</option>)}
+          {governorates.map((g) => (
+            <optgroup key={g.name} label={g.name}>
+              {dealers
+                .filter((d) => d.branches.some((x) => x.governorate === g.name))
+                .map((d) => {
+                  const cities = [...new Set(d.branches.filter((x) => x.governorate === g.name).map((x) => x.city))].join(" / ");
+                  return <option key={`${g.name}-${d.id}`} value={`${d.name} — ${cities}`}>{d.name} — {cities}</option>;
+                })}
+            </optgroup>
+          ))}
           <option value="other">تاجر تاني (اكتبي اسمه)</option>
         </select>
         {dealer === "other" && (

@@ -40,18 +40,6 @@ export type Product = {
   kids?: boolean;
 };
 
-export type Dealer = {
-  id: string;
-  name: string;
-  governorate: string;
-  city: string;
-  address: string;
-  phone: string;
-  whatsapp?: string;
-  lat: number;
-  lng: number;
-};
-
 export const lines: Line[] = [
   {
     slug: "natalia",
@@ -241,18 +229,7 @@ for (const [slug, name, category, price, kids] of pending) {
 // الموديلات اللي ليها صور تظهر الأول
 products.sort((a, b) => Number(b.colors.length > 0) - Number(a.colors.length > 0));
 
-export const dealers: Dealer[] = [
-  { id: "d1", name: "معرض النور للمفروشات", governorate: "القاهرة", city: "مدينة نصر", address: "شارع عباس العقاد", phone: "01000000001", lat: 30.0566, lng: 31.3301 },
-  { id: "d2", name: "مفروشات الأمل", governorate: "القاهرة", city: "شبرا", address: "شارع شبرا الرئيسي", phone: "01000000002", lat: 30.0835, lng: 31.2445 },
-  { id: "d3", name: "بيت العروسة", governorate: "الجيزة", city: "فيصل", address: "شارع فيصل - محطة الطالبية", phone: "01000000003", lat: 30.0131, lng: 31.1802 },
-  { id: "d4", name: "دار الجهاز", governorate: "الإسكندرية", city: "سيدي بشر", address: "شارع خالد بن الوليد", phone: "01000000004", lat: 31.2565, lng: 29.9894 },
-  { id: "d5", name: "معارض السلطان", governorate: "الدقهلية", city: "المنصورة", address: "شارع الجمهورية", phone: "01000000005", lat: 31.0409, lng: 31.3785 },
-  { id: "d6", name: "مفروشات الحرية", governorate: "الغربية", city: "المحلة الكبرى", address: "ميدان الشون", phone: "01000000006", lat: 30.9697, lng: 31.1669 },
-  { id: "d7", name: "الأميرة للمفروشات", governorate: "الشرقية", city: "الزقازيق", address: "شارع طلبة عويضة", phone: "01000000007", lat: 30.5877, lng: 31.502 },
-  { id: "d8", name: "جهاز العمر", governorate: "أسيوط", city: "أسيوط", address: "شارع الجمهورية", phone: "01000000008", lat: 27.1809, lng: 31.1837 },
-];
 
-export const governorates = Array.from(new Set(dealers.map((d) => d.governorate)));
 
 export function getCategory(slug: string) {
   return categories.find((c) => c.slug === slug);
