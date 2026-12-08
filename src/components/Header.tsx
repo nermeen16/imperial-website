@@ -4,26 +4,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
-import { navLinks } from "@/lib/site";
+import NavMenu from "./v2/NavMenu";
 
-
+// نسخة v2: شريط عائم على شكل كبسولة. في الرئيسية بيظهر بس بعد ما تنزلي تحت الهيرو
 export default function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const home = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 10);
+    const on = () => setScrolled(window.scrollY > (home ? 560 : 10));
     on();
-    window.addEventListener("scroll", on);
+    window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, []);
+  }, [home]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const hidden = home && !scrolled;
 
   return (
-    <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-md" : ""}`}>
+    <>
       <div className="bg-gold-deep marquee overflow-hidden py-2 text-xs sm:text-[13px]">
         <div className="marquee-track flex w-max">
           {[0, 1].map((copy) => (
@@ -39,51 +38,20 @@ export default function Header() {
           ))}
         </div>
       </div>
-      <div className="container-x flex h-14 items-center justify-between gap-4 py-2 sm:h-18 sm:py-3">
-        <Logo className="h-5 w-auto sm:h-7 xl:h-8" />
-        <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[14.5px] whitespace-nowrap">
-          {navLinks.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`relative py-1 font-medium transition-colors hover:text-accent ${isActive(l.href) ? "text-accent" : "text-brand"}`}
-            >
-              {l.label}
-              {isActive(l.href) && <span className="absolute -bottom-1 right-0 left-0 h-0.5 bg-accent rounded" />}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
-          <Link href="/contact#custom" className="btn btn-accent hidden sm:inline-flex !py-2.5 text-sm whitespace-nowrap">
-            اطلبي تصميمك الخاص
-          </Link>
-          <button
-            className="xl:hidden rounded-lg p-2 text-brand"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="القائمة"
-            aria-expanded={open}
-          >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
-        </div>
-      </div>
-      {open && (
-        <nav className="xl:hidden border-t border-black/5 bg-white">
-          <div className="container-x flex flex-col py-3">
-            {navLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`py-3 border-b border-black/5 last:border-0 font-medium ${isActive(l.href) ? "text-accent" : "text-brand"}`}
-              >
-                {l.label}
-              </Link>
-            ))}
+
+      <header
+        className={`${home ? "fixed" : "sticky"} inset-x-0 top-0 z-40 px-3 pt-3 transition duration-300 sm:px-5 ${hidden ? "pointer-events-none -translate-y-4 opacity-0" : "opacity-100"}`}
+        aria-hidden={hidden}
+      >
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 rounded-full border border-black/5 bg-white/90 py-2 ps-5 pe-2 shadow-[0_12px_30px_-18px_rgba(80,50,0,.45)] backdrop-blur-xl">
+          <Logo className="h-5 w-auto sm:h-6" />
+          <div className="flex items-center gap-2">
+            <Link href="/where-to-buy" className="hidden rounded-full px-4 py-2 text-sm font-bold text-brand hover:bg-cream sm:block">أقرب تاجر</Link>
+            <Link href="/design-room" className="hidden rounded-full px-4 py-2 text-sm font-bold text-brand hover:bg-cream md:block">صمّمي أوضتك</Link>
+            <NavMenu />
           </div>
-        </nav>
-      )}
-    </header>
+        </div>
+      </header>
+    </>
   );
 }

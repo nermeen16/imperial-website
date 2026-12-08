@@ -94,6 +94,67 @@ body {
     radial-gradient(80% 60% at 80% 10%, #fff 0%, transparent 60%),
     linear-gradient(160deg, #fbf6ea 0%, #f3e8cf 100%);
 }
+/* ===== نسخة التصميم التانية (v2) ===== */
+.hero-gold {
+  background:
+    radial-gradient(55% 70% at 82% 0%, rgba(255,243,210,.85), transparent 62%),
+    radial-gradient(45% 55% at 8% 100%, rgba(255,226,160,.35), transparent 60%),
+    linear-gradient(168deg, #e9c46e 0%, #c99632 46%, #93641a 100%);
+  color: #fff;
+}
+.grid-faint {
+  background-image:
+    linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+}
+.grid-soft {
+  background-image:
+    linear-gradient(rgba(150,110,30,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150,110,30,.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 20%, transparent 75%);
+}
+.glass-card {
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 48px -24px rgba(80,50,0,.45);
+  color: var(--ink);
+}
+.soft-card {
+  background: #fff;
+  border: 1px solid rgba(160,120,40,.14);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px -32px rgba(111,75,16,.35);
+}
+.pill-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(207,154,46,.3);
+  background: #fffaf0;
+  color: var(--brand);
+  font-size: .8rem;
+  font-weight: 700;
+  padding: .3rem .8rem .3rem .4rem;
+}
+.pill-eyebrow::before {
+  content: "";
+  width: 1.15rem; height: 1.15rem; border-radius: 999px;
+  background: radial-gradient(circle, #fff 0 22%, transparent 24%), linear-gradient(135deg, #efbd52, #b4842a);
+}
+.title-v2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.btn-dark { background: #2b1d08; color: #fff; }
+.btn-dark:hover { background: #000; }
+
 .eyebrow {
   color: var(--accent);
   font-weight: 700;

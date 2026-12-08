@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { dealers, governorates, isMobile, whatsappOf } from "@/lib/dealers";
 import { FacebookIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { whatsappLink } from "@/lib/site";
@@ -31,6 +31,12 @@ export default function DealerFinder() {
   const [q, setQ] = useState("");
   const [loc, setLoc] = useState<{ lat: number; lng: number } | null>(null);
   const [locState, setLocState] = useState<"idle" | "loading" | "error">("idle");
+
+  // ?gov=… من الهيرو أو من شرايح المحافظات
+  useEffect(() => {
+    const g = new URLSearchParams(window.location.search).get("gov");
+    if (g && governorates.some((x) => x.name === g)) setGov(g);
+  }, []);
 
   const locate = () => {
     if (!navigator.geolocation) return setLocState("error");
