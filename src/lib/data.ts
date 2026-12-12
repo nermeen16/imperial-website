@@ -32,6 +32,7 @@ export type Product = {
   category: string;
   description: string;
   colors: ProductColor[];
+  cover?: string; // صورة غلاف (كتالوج) بتظهر الأول، ومش بتتحسب لون
   sizes?: string[];
   specs: { label: string; value: string }[];
   badge?: string;
@@ -168,7 +169,7 @@ const details: Record<string, Partial<Product>> = {
     badge: "تطريز تركي",
     description:
       "مفرش قطيفة بنقشة بارزة فخمة، وأطراف دانتيل مطرز تركي بشكل موجي — لمسة ملكية لأوضة العروسة. موديل ألفيرا من كولكشن ناتاليا شتا 2027.",
-    colors: [{ name: "أوف وايت", hex: "#efe6da", images: [img("elvira", "offwhite")] }],
+    colors: [{ name: "بينك", hex: "#d98aa8", images: [img("elvira", "pink")] }],
     specs: [
       { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
       { label: "الخامة", value: "قطيفة بنقشة بارزة" },
@@ -195,12 +196,17 @@ const details: Record<string, Partial<Product>> = {
   },
   "pistache-quilt": {
     nameEn: "PISTAJ",
+    cover: img("pistaj", "cover"),
     bestSeller: true,
     description:
       "طقم لحاف 4 قطع من فرو مضلّع ناعم جدًا (كوردروي فرو)، دافي وخفيف ومريح.",
     colors: [
-      { name: "روز موف", hex: "#b88c92", images: [img("pistaj", "mauve-specs")] },
       { name: "بينك", hex: "#dc9aa2", images: [img("pistaj", "pink")] },
+      { name: "كريمي", hex: "#ece3d3", images: [img("pistaj", "cream")] },
+      { name: "أوف وايت", hex: "#f4efe6", images: [img("pistaj", "offwhite")] },
+      { name: "منت", hex: "#9fcfc3", images: [img("pistaj", "mint")] },
+      { name: "رمادي", hex: "#a3abb6", images: [img("pistaj", "grey")] },
+      { name: "لافندر", hex: "#a991b4", images: [img("pistaj", "lavender")] },
     ],
     sizes: ["240 × 260 سم"],
     specs: [
@@ -274,7 +280,13 @@ const details: Record<string, Partial<Product>> = {
     nameEn: "GALAXY",
     description:
       "دفاية قطيفة ناعمة بإطار أبيض مطرز بنقشة رقيقة على الطرف وأكياس المخدات — شكل مودرن وهادي. موديل جالاكسي من كولكشن ناتاليا شتا 2027.",
-    colors: [{ name: "لبني", hex: "#5ea6df", images: [img("galaxy", "sky")] }],
+    colors: [
+      { name: "لبني", hex: "#5ea6df", images: [img("galaxy", "sky"), img("galaxy", "sky-room")] },
+      { name: "بينك", hex: "#e7a6d6", images: [img("galaxy", "pink")] },
+      { name: "روز", hex: "#c97f8f", images: [img("galaxy", "rose")] },
+      { name: "رمادي أزرق", hex: "#7f8ca6", images: [img("galaxy", "greyblue")] },
+      { name: "أخضر فستقي", hex: "#b4c79a", images: [img("galaxy", "sage")] },
+    ],
     specs: [
       { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
       { label: "الخامة", value: "قطيفة ناعمة" },
@@ -349,10 +361,10 @@ export const heroSlides: Slide[] = [
     href: "/products/mahy",
   },
   {
-    image: "/products/elvira/offwhite.webp",
-    focus: "35% 40%",
+    image: "/products/elvira/pink.webp",
+    focus: "50% 55%",
     eyebrow: "لأوضة العروسة",
-    title: "ألفيرا.. فخامة الأوف وايت",
+    title: "ألفيرا.. فخامة النقشة البارزة",
     text: "مفرش بنقشة بارزة وأطراف دانتيل مطرز تركي بشكل موجي.",
     cta: "شوفي ألفيرا",
     href: "/products/elvira",

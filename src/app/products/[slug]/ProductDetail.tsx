@@ -9,18 +9,21 @@ import { formatPrice, site, whatsappLink } from "@/lib/site";
 import PendingImage from "@/components/PendingImage";
 
 export default function ProductDetail({ product, category, line }: { product: Product; category: Category; line: Line }) {
-  const [colorIdx, setColorIdx] = useState(0);
+  // لو الموديل ليه صورة غلاف: بتظهر الأول (colorIdx = -1) لحد ما تختاري لون
+  const [colorIdx, setColorIdx] = useState(product.cover && product.colors.length ? -1 : 0);
   const [imgIdx, setImgIdx] = useState(0);
   const [size, setSize] = useState(product.sizes?.[0] ?? "");
-  const color = product.colors[colorIdx];
-  const image = color ? color.images[imgIdx] ?? color.images[0] : undefined;
+  const showCover = colorIdx < 0;
+  const color = product.colors[Math.max(colorIdx, 0)];
+  const picked = showCover ? undefined : color;
+  const image = showCover ? product.cover : color ? color.images[imgIdx] ?? color.images[0] : undefined;
   const full = product.nameEn ? `${product.name} (${product.nameEn})` : product.name;
 
   const message = [
     `أهلًا ${site.name}، عايزة أطلب:`,
     `• الموديل: ${full}`,
     `• الكولكشن: ${line.name} — ${line.season}`,
-    color && `• اللون: ${color.name}`,
+    picked && `• اللون: ${picked.name}`,
     size && `• المقاس: ${size}`,
     `• اللينك: ${site.url}/products/${product.slug}`,
   ].filter(Boolean).join("\n");
@@ -35,12 +38,12 @@ export default function ProductDetail({ product, category, line }: { product: Pr
           <PendingImage name={product.name} className="aspect-[4/5] rounded-3xl" />
         ) : (<>
         <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-cream">
-          <Image key={image} src={image} alt={`${product.name} - ${color.name}`} fill priority sizes="(max-width:1024px) 100vw, 50vw" className="animate-[fade_.4s_ease] object-cover" />
+          <Image key={image} src={image} alt={picked ? `${product.name} - ${picked.name}` : product.name} fill priority sizes="(max-width:1024px) 100vw, 50vw" className="animate-[fade_.4s_ease] object-cover" />
           {product.badge && <span className="bg-gold absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-bold text-white">{product.badge}</span>}
         </div>
-        {color.images.length > 1 && (
+        {picked && picked.images.length > 1 && (
           <div className="flex gap-3">
-            {color.images.map((src, i) => (
+            {picked.images.map((src, i) => (
               <button key={src} onClick={() => setImgIdx(i)} className={`relative aspect-[4/5] w-20 overflow-hidden rounded-xl ring-2 ${i === imgIdx ? "ring-accent" : "ring-transparent"}`} aria-label={`صورة ${i + 1}`}>
                 <Image src={src} alt="" fill sizes="80px" className="object-cover" />
               </button>
@@ -77,7 +80,7 @@ export default function ProductDetail({ product, category, line }: { product: Pr
         </div>
 
         {color && <div>
-          <p className="mb-3 font-bold text-brand">اللون: <span className="font-normal text-black/70">{color.name}</span></p>
+          <p className="mb-3 font-bold text-brand">اللون: <span className="font-normal text-black/70">{picked ? picked.name : `اختاري من ${product.colors.length} ألوان`}</span></p>
           <div className="flex flex-wrap gap-3">
             {product.colors.map((c, i) => (
               <button key={c.name} onClick={() => pickColor(i)} title={c.name} aria-label={c.name}

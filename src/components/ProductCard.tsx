@@ -14,8 +14,8 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-cream">
         {first ? (
           <>
-            <Image src={first.images[0]} alt={`${product.name} - ${first.name}`} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
-            {second && <Image src={second.images[0]} alt="" fill sizes="25vw" className="object-cover opacity-0 transition duration-700 group-hover:opacity-100" />}
+            <Image src={product.cover ?? first.images[0]} alt={`${product.name} - ${first.name}`} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+            {(product.cover || second) && <Image src={product.cover ? first.images[0] : second.images[0]} alt="" fill sizes="25vw" className="object-cover opacity-0 transition duration-700 group-hover:opacity-100" />}
           </>
         ) : (
           <PendingImage name={product.name} className="h-full w-full transition duration-500 group-hover:brightness-105" />

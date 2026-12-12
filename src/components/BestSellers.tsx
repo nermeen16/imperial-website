@@ -11,9 +11,11 @@ import { WhatsAppIcon } from "./Icons";
 // كارت «الأكثر طلبًا»: صورة كبيرة، دواير الألوان بتغيّر الصورة، وأزرار سريعة لما تقفي على الكارت
 function BestSellerCard({ product }: { product: Product }) {
   const [i, setI] = useState(0);
+  const [picked, setPicked] = useState(false); // لو الموديل ليه غلاف، بيظهر لحد ما تختاري لون
   const color = product.colors[i];
+  const showCover = !!product.cover && !picked;
   const next = product.colors[(i + 1) % product.colors.length];
-  const hoverImg = color.images[1] ?? (product.colors.length > 1 ? next.images[0] : undefined);
+  const hoverImg = showCover ? color.images[0] : color.images[1] ?? (product.colors.length > 1 ? next.images[0] : undefined);
   const cat = getCategory(product.category);
   const line = getLine(product.line);
   const href = `/products/${product.slug}`;
@@ -23,7 +25,7 @@ function BestSellerCard({ product }: { product: Product }) {
     <article className="group">
       <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-cream">
         <Link href={href} aria-label={product.name} className="absolute inset-0">
-          <Image key={color.name} src={color.images[0]} alt={`${product.name} - ${color.name}`} fill sizes="(max-width:640px) 80vw, (max-width:1024px) 33vw, 25vw"
+          <Image key={showCover ? "cover" : color.name} src={showCover ? product.cover! : color.images[0]} alt={`${product.name} - ${color.name}`} fill sizes="(max-width:640px) 80vw, (max-width:1024px) 33vw, 25vw"
             className="object-cover transition duration-700 group-hover:scale-105" style={{ animation: "fade .4s" }} />
           {hoverImg && (
             <Image src={hoverImg} alt="" fill sizes="25vw" className="object-cover opacity-0 transition duration-700 group-hover:opacity-100" />
@@ -68,11 +70,11 @@ function BestSellerCard({ product }: { product: Product }) {
         )}
         <div className="flex items-center gap-2 pt-1">
           {product.colors.map((c, idx) => (
-            <button key={c.name} onClick={() => setI(idx)} aria-label={c.name} title={c.name} aria-pressed={idx === i}
-              className={`h-7 w-7 rounded-full ring-offset-2 transition ${idx === i ? "ring-2 ring-accent" : "ring-1 ring-black/10 hover:ring-accent/60"}`}
+            <button key={c.name} onClick={() => { setI(idx); setPicked(true); }} aria-label={c.name} title={c.name} aria-pressed={!showCover && idx === i}
+              className={`h-7 w-7 rounded-full ring-offset-2 transition ${!showCover && idx === i ? "ring-2 ring-accent" : "ring-1 ring-black/10 hover:ring-accent/60"}`}
               style={{ background: c.hex }} />
           ))}
-          <span className="text-xs text-black/45">{color.name}</span>
+          <span className="text-xs text-black/45">{showCover ? `${product.colors.length} ألوان` : color.name}</span>
         </div>
       </div>
     </article>

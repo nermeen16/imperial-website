@@ -36,7 +36,7 @@ export const roomModels: RoomModel[] = [
   },
   { id: "mahy", name: "ماهي", slug: "mahy", thumb: "/products/mahy/rose.webp", colors: [{ id: "mahy-rose", name: "روز" }] },
   { id: "pistaj", name: "بستاج", slug: "pistache-quilt", thumb: "/products/pistaj/pink.webp", colors: [{ id: "pistaj-pink", name: "بينك" }] },
-  { id: "elvira", name: "إلفيرا", slug: "elvira", thumb: "/products/elvira/offwhite.webp", colors: [{ id: "elvira-off", name: "أوف وايت" }] },
+  { id: "elvira", name: "إلفيرا", slug: "elvira", thumb: "/products/elvira/pink.webp", colors: [{ id: "elvira-pink", name: "بينك" }] },
 ];
 
 // ألوان الملايات — غيّريها للألوان المتاحة فعلًا
