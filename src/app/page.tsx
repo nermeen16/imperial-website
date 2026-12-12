@@ -27,9 +27,6 @@ export default function Home() {
       {/* 2. TRUSTED BY (dealers) */}
       <TrustedBy />
 
-      {/* BEST SELLERS */}
-      <BestSellers products={products.filter((p) => p.bestSeller)} />
-
       {/* MODELS RAIL */}
       <section className="container-x pt-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -86,6 +83,11 @@ export default function Home() {
 
       {/* 7. CTA */}
       <CtaBanner />
+
+      {/* BEST SELLERS — آخر الصفحة */}
+      <div className="pb-20">
+        <BestSellers products={products.filter((p) => p.bestSeller)} />
+      </div>
     </>
   );
 }
