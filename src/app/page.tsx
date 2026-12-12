@@ -153,6 +153,14 @@ export default function Home() {
       <div className="pb-20">
         <BestSellers products={products.filter((p) => p.bestSeller)} />
       </div>
+
+      {/* بانر السنة الجديدة قبل الفوتر — صورة للكمبيوتر وصورة للموبايل */}
+      <section className="container-x pt-20">
+        <Link href="/products" aria-label="Happy New Year 2027 — كل المنتجات" className="block overflow-hidden rounded-3xl shadow-lg">
+          <Image src="/banners/newyear-mobile.webp" alt="Happy New Year 2027 — ناتاليا وامبريال" width={1333} height={2000} unoptimized className="h-auto w-full md:hidden" />
+          <Image src="/banners/newyear-desktop.webp" alt="Happy New Year 2027 — ناتاليا وامبريال" width={2000} height={828} unoptimized className="hidden h-auto w-full md:block" />
+        </Link>
+      </section>
     </>
   );
 }

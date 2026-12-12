@@ -341,7 +341,7 @@ export function getLine(slug: string) {
 // ---- سلايدر أول الصفحة الرئيسية ----
 // لإضافة سلايد: حطي الصورة في public/slides/ وضيفي عنصر هنا
 // designed: صورة متصممة والكلام جوّاها — بتتعرض كاملة من غير كلام فوقها، والسلايد كله لينك
-export type Slide = { image: string; focus?: string; eyebrow: string; title: string; text: string; cta: string; href: string; designed?: boolean; mobileOnly?: boolean; imageDesktop?: string };
+export type Slide = { image: string; focus?: string; eyebrow: string; title: string; text: string; cta: string; href: string; designed?: boolean; mobileOnly?: boolean; imageDesktop?: string; bg?: string };
 export const heroSlides: Slide[] = [
   {
     image: "/banners/products-hero.webp",
@@ -350,6 +350,17 @@ export const heroSlides: Slide[] = [
     eyebrow: "منتجات امبريال",
     title: "كل المنتجات",
     text: "اختاري الكولكشن والقسم، ودوسي على أي موديل عشان تشوفي ألوانه ومواصفاته.",
+    cta: "كل المنتجات",
+    href: "/products",
+  },
+  {
+    image: "/banners/newyear-mobile.webp",
+    imageDesktop: "/banners/newyear-desktop.webp",
+    designed: true,
+    bg: "#ece5da",
+    eyebrow: "2027",
+    title: "Happy New Year 2027 — ناتاليا وامبريال",
+    text: "",
     cta: "كل المنتجات",
     href: "/products",
   },
