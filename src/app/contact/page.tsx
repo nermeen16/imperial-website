@@ -9,11 +9,17 @@ export const metadata: Metadata = { title: "تصميم خاص وتواصل" };
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-cream py-12">
-        <div className="container-x">
-          <p className="eyebrow">تواصلي معانا</p>
-          <h1 className="section-title">عايزة موديل خاص بيكي؟</h1>
-          <p className="mt-2 max-w-2xl leading-7 text-black/60">
+      {/* هيدر الصفحة: الكلام فوق الصورة — صورة للديسكتوب وصورة للموبايل */}
+      <section className="relative flex min-h-[520px] items-end overflow-hidden md:min-h-[320px] md:items-center">
+        <picture>
+          <source media="(min-width: 768px)" srcSet="/banners/contact-desktop.webp" />
+          <img src="/banners/contact-mobile.webp" alt="عروسة امبريال وجهازها" className="absolute inset-0 h-full w-full object-cover object-[22%_center] md:object-center" />
+        </picture>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#3a2706]/90 via-[#3a2706]/45 to-transparent md:bg-gradient-to-l md:from-[#3a2706]/85 md:via-[#3a2706]/45 md:to-transparent" />
+        <div className="container-x relative py-10 text-white md:py-12">
+          <p className="font-bold tracking-wide text-accent-light">تواصلي معانا</p>
+          <h1 className="mt-1 font-display text-3xl leading-snug drop-shadow sm:text-4xl">عايزة موديل خاص بيكي؟</h1>
+          <p className="mt-3 max-w-xl leading-7 text-white/90 drop-shadow">
             ابعتيلنا صورة الموديل اللي في بالك واسم التاجر اللي عرفتينا من عنده. هنجهز الموديل وخلال أيام هنبلغ التاجر
             بالسعر والميعاد، وهو هيتواصل معاكي على طول.
           </p>

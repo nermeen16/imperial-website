@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import SearchButton from "./SearchButton";
 import { navLinks } from "@/lib/site";
 
 
@@ -39,8 +40,10 @@ export default function Header() {
           ))}
         </div>
       </div>
-      <div className="container-x flex h-14 items-center justify-between gap-4 py-2 sm:h-18 sm:py-3">
-        <Logo className="h-5 w-auto sm:h-7 xl:h-8" />
+      {/* موبايل: بحث يمين — اللوجو في النص — القائمة شمال */}
+      <div className="container-x grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 py-2 sm:flex sm:h-18 sm:justify-between sm:gap-4 sm:py-3">
+        <div className="justify-self-start sm:hidden"><SearchButton /></div>
+        <Logo className="h-5 w-auto justify-self-center sm:h-7 xl:h-8" />
         <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[14.5px] whitespace-nowrap">
           {navLinks.map((l) => (
             <Link
@@ -53,7 +56,7 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 justify-self-end">
           <Link href="/contact#custom" className="btn btn-accent hidden sm:inline-flex !py-2.5 text-sm whitespace-nowrap">
             اطلبي تصميمك الخاص
           </Link>
