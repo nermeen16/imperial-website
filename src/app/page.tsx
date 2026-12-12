@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import AutoVideo from "@/components/AutoVideo";
+import BestSellers from "@/components/BestSellers";
 import ProductRail from "@/components/ProductRail";
 import AudienceCards, { type Audience } from "@/components/v2/AudienceCards";
 import ColorCard from "@/components/v2/ColorCard";
@@ -25,6 +26,9 @@ export default function Home() {
 
       {/* 2. TRUSTED BY (dealers) */}
       <TrustedBy />
+
+      {/* BEST SELLERS */}
+      <BestSellers products={products.filter((p) => p.bestSeller)} />
 
       {/* MODELS RAIL */}
       <section className="container-x pt-20">
