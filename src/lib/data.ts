@@ -134,7 +134,9 @@ const pending: Pending[] = [
   ["pistache-kids-quilt", "لحاف بيستاج أطفال", "quilts", 3375, true],
   ["acacia", "مفرش أكاسيا", "bed-sets", 2055],
   ["elvira", "مفرش ألفيرا", "bed-sets", 2095],
-  ["perry", "مفرش بيري", "bed-sets", 2075],
+  ["berry", "مفرش بيري", "bed-sets", 2075],
+  // TODO: سيدرا مش في قائمة الأسعار — أكدي النوع والسعر
+  ["sidra", "دفاية سيدرا", "comforters", 0],
   // TODO: أكدي نوع فالنتاين ولوكا (اتحطوا مؤقتًا في البطاطين)
   ["valentine", "فالنتاين", "blankets", 895],
   ["luka", "لوكا", "blankets", 960],
@@ -209,6 +211,76 @@ const details: Record<string, Partial<Product>> = {
       { label: "الكوشن", value: "45 × 45 سم" },
     ],
   },
+  // ---- ألوان مبدئية من صورة الكتالوج: هتتعدل لما توصل ألوان كل موديل ----
+  acacia: {
+    nameEn: "AKASIA",
+    badge: "تطريز تركي",
+    description:
+      "مفرش قطيفة بنقشة أرابيسك بارزة، بأطراف دانتيل ورود مطرزة تطريز تركي على المفرش وأكياس المخدات. موديل أكاسيا من كولكشن ناتاليا شتا 2027.",
+    colors: [{ name: "أحمر", hex: "#9b1b2a", images: [img("akasia", "red")] }],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "الخامة", value: "قطيفة بنقشة أرابيسك بارزة" },
+      { label: "التطريز", value: "دانتيل تطريز تركي (Turkish Embroidery)" },
+    ],
+  },
+  sidra: {
+    nameEn: "SIDRA",
+    description:
+      "طقم من فرو ناعم جدًا بتموجات بارزة بلونين، دافي وخفيف — بأكياس مخدات وكوشن بنفس الخامة. موديل سيدرا من كولكشن ناتاليا شتا 2027.",
+    colors: [{ name: "أزرق رمادي", hex: "#7189a6", images: [img("sidra", "blue")] }],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "الخامة", value: "فرو بتموجات بارزة (Waves)" },
+      { label: "محتوى الطقم", value: "كفر + أكياس مخدات + كوشن" },
+    ],
+  },
+  lily: {
+    nameEn: "LILY",
+    badge: "تطريز تركي",
+    description:
+      "دفاية قطيفة بخطوط طولية بارزة وورود مطرزة تطريز تركي على الطرف وأكياس المخدات. موديل لي لي من كولكشن ناتاليا شتا 2027.",
+    colors: [{ name: "موف", hex: "#9a6b98", images: [img("lily", "lilac")] }],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "الخامة", value: "قطيفة بخطوط بارزة" },
+      { label: "التطريز", value: "ورود تطريز تركي (Turkish Embroidery)" },
+    ],
+  },
+  marsilia: {
+    nameEn: "MARSILIA",
+    badge: "تطريز تركي",
+    description:
+      "دفاية قطيفة ناعمة بكشكشة على الأطراف ودانتيل ورود مطرز تطريز تركي، وأكياس مخدات بنفس الكشكشة. موديل مارسيليا من كولكشن ناتاليا شتا 2027.",
+    colors: [{ name: "أخضر فستقي", hex: "#a7b484", images: [img("marsilia", "sage")] }],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "الخامة", value: "قطيفة ناعمة" },
+      { label: "التطريز", value: "كشكشة + دانتيل تطريز تركي (Turkish Embroidery)" },
+    ],
+  },
+  berry: {
+    nameEn: "BERRY",
+    description:
+      "مفرش قطيفة بنقشة بارزة وأطراف دانتيل موجي، بأكياس مخدات وكوشن بنفس النقشة — ناعم ودافي. موديل بيري من كولكشن ناتاليا شتا 2027.",
+    colors: [{ name: "بيري", hex: "#b0548a", images: [img("berry", "berry")] }],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "الخامة", value: "قطيفة بنقشة بارزة" },
+      { label: "الأطراف", value: "دانتيل موجي" },
+    ],
+  },
+  galaxy: {
+    nameEn: "GALAXY",
+    description:
+      "دفاية قطيفة ناعمة بإطار أبيض مطرز بنقشة رقيقة على الطرف وأكياس المخدات — شكل مودرن وهادي. موديل جالاكسي من كولكشن ناتاليا شتا 2027.",
+    colors: [{ name: "لبني", hex: "#5ea6df", images: [img("galaxy", "sky")] }],
+    specs: [
+      { label: "الكولكشن", value: "ناتاليا — شتا 2027" },
+      { label: "الخامة", value: "قطيفة ناعمة" },
+      { label: "التصميم", value: "إطار أبيض مطرز" },
+    ],
+  },
 };
 
 for (const [slug, name, category, price, kids] of pending) {
@@ -218,7 +290,7 @@ for (const [slug, name, category, price, kids] of pending) {
     name,
     line: "natalia",
     category,
-    price,
+    price: price || undefined,
     kids,
     description: `${name} من كولكشن ناتاليا شتا 2027${kids ? " — تصميم مخصوص للأطفال" : ""}. الصور والألوان بتنزل قريب، وتقدري تطلبي تفاصيله دلوقتي على الواتساب.`,
     colors: [],
