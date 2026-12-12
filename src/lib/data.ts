@@ -66,7 +66,7 @@ export const lines: Line[] = [
     logo: "/brand/imperial-logo.png",
     logoWhite: "/brand/imperial-logo-white.png",
     video: "/videos/imperial.mp4",
-    poster: "/videos/imperial-poster.jpg", // صورة كارت الكولكشن
+    poster: "/collections/imperial-summer.webp", // صورة كارت الكولكشن
   },
 ];
 
