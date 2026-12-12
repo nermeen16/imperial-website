@@ -126,13 +126,18 @@ export default function Home() {
 
       {/* CUSTOM + TRADERS */}
       <section className="container-x grid gap-6 pt-20 lg:grid-cols-2">
-        <div className="relative overflow-hidden rounded-3xl bg-cream p-10">
-          <p className="eyebrow">تصميم خاص</p>
-          <h2 className="mt-2 font-display text-3xl leading-snug text-brand">عندك موديل في دماغك؟<br />احنا نعملهولك</h2>
-          <p className="mt-4 max-w-md leading-7 text-black/65">
+        {/* على الموبايل والتابلت: الكلام فوق صورة العروسة */}
+        <div className="relative flex min-h-[560px] flex-col justify-end overflow-hidden rounded-3xl bg-cream p-8 sm:min-h-[480px] sm:p-10 lg:block lg:min-h-0">
+          <Image src="/banners/contact-mobile.webp" alt="" aria-hidden fill sizes="(max-width:1024px) 100vw, 1px" className="object-cover object-[22%_center] lg:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#3a2706]/95 via-[#3a2706]/55 to-transparent lg:hidden" />
+          <div className="relative">
+          <p className="eyebrow max-lg:!text-accent-light">تصميم خاص</p>
+          <h2 className="mt-2 font-display text-3xl leading-snug text-brand max-lg:text-white max-lg:drop-shadow">عندك موديل في دماغك؟<br />احنا نعملهولك</h2>
+          <p className="mt-4 max-w-md leading-7 text-black/65 max-lg:text-white/90">
             ابعتي صورة الموديل اللي عاجبك واسم التاجر اللي عرفتينا منه، وهنجهزه ونبلغ التاجر بالسعر والميعاد عشان يتواصل معاكي.
           </p>
           <Link href="/contact#custom" className="btn btn-accent mt-7">اطلبي تصميمك الخاص</Link>
+          </div>
         </div>
         <div className="rounded-3xl bg-accent-light/60 p-10">
           <p className="eyebrow">للتجار</p>

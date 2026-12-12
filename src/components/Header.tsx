@@ -57,6 +57,7 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2 justify-self-end">
+          <div className="hidden sm:block"><SearchButton /></div>
           <Link href="/contact#custom" className="btn btn-accent hidden sm:inline-flex !py-2.5 text-sm whitespace-nowrap">
             اطلبي تصميمك الخاص
           </Link>
