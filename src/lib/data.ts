@@ -340,7 +340,8 @@ export function getLine(slug: string) {
 
 // ---- سلايدر أول الصفحة الرئيسية ----
 // لإضافة سلايد: حطي الصورة في public/slides/ وضيفي عنصر هنا
-export type Slide = { image: string; focus?: string; eyebrow: string; title: string; text: string; cta: string; href: string };
+// designed: صورة متصممة والكلام جوّاها — بتتعرض كاملة من غير كلام فوقها، والسلايد كله لينك
+export type Slide = { image: string; focus?: string; eyebrow: string; title: string; text: string; cta: string; href: string; designed?: boolean; mobileOnly?: boolean };
 export const heroSlides: Slide[] = [
   {
     image: "/collections/natalia-winter.webp",
@@ -350,6 +351,16 @@ export const heroSlides: Slide[] = [
     text: "كولكشن الشتا الجديد من امبريال: دفايات ولحافات ومفارش بقطيفة ناعمة ونقشات بارزة.",
     cta: "اكتشفي ناتاليا",
     href: "/collections/natalia",
+  },
+  {
+    image: "/banners/products-hero.webp",
+    designed: true,
+    mobileOnly: true, // بيظهر على الموبايل بس
+    eyebrow: "منتجات امبريال",
+    title: "كل المنتجات",
+    text: "اختاري الكولكشن والقسم، ودوسي على أي موديل عشان تشوفي ألوانه ومواصفاته.",
+    cta: "كل المنتجات",
+    href: "/products",
   },
   {
     image: "/products/mahy/rose.webp",

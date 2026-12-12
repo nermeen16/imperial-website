@@ -7,8 +7,19 @@ import type { Slide } from "@/lib/data";
 
 const INTERVAL = 5500;
 
-export default function HeroSlider({ slides }: { slides: Slide[] }) {
+export default function HeroSlider({ slides: all }: { slides: Slide[] }) {
+  // سلايدات mobileOnly بتظهر على الموبايل بس
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const on = () => setMobile(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const slides = all.filter((s) => !s.mobileOnly || mobile);
   const [i, setI] = useState(0);
+  useEffect(() => setI(0), [mobile]);
   const [paused, setPaused] = useState(false);
   const startX = useRef<number | null>(null);
   const n = slides.length;
@@ -51,6 +62,11 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
               className={`absolute inset-0 transition-opacity duration-1000 ${k === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
               aria-hidden={k !== i}
             >
+              {s.designed ? (
+                <Link href={s.href} aria-label={s.title} tabIndex={k === i ? 0 : -1} className="absolute inset-0 block bg-white">
+                  <Image src={s.image} alt={s.title} fill sizes="100vw" unoptimized className="object-contain" />
+                </Link>
+              ) : (<>
               <Image
                 src={s.image}
                 alt={s.title}
@@ -68,6 +84,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
                 <p className="mt-4 max-w-xl text-base leading-7 text-white/90 drop-shadow sm:text-lg">{s.text}</p>
                 <Link href={s.href} className="btn btn-accent mt-6 !px-8 !py-3.5 text-lg">{s.cta}</Link>
               </div>
+              </>)}
             </div>
           ))}
         </div>
@@ -82,7 +99,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
         <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
           {slides.map((_, k) => (
             <button key={k} onClick={() => go(k)} aria-label={`سلايد ${k + 1}`} className="grid h-6 place-items-center">
-              <span className={`block h-1.5 rounded-full transition-all ${k === i ? "w-8 bg-white" : "w-3 bg-white/45"}`} />
+              <span className={`block h-1.5 rounded-full transition-all ${slides[i].designed ? (k === i ? "w-8 bg-brand" : "w-3 bg-brand/30") : k === i ? "w-8 bg-white" : "w-3 bg-white/45"}`} />
             </button>
           ))}
         </div>
