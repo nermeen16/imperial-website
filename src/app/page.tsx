@@ -16,9 +16,6 @@ export default function Home() {
       {/* HERO SLIDER */}
       <HeroSlider slides={heroSlides} />
 
-      {/* BEST SELLERS */}
-      <BestSellers products={products.filter((p) => p.bestSeller)} />
-
       {/* WINTER MODELS RAIL */}
       <section className="container-x pt-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -146,6 +143,11 @@ export default function Home() {
           <Link href="/traders" className="btn btn-primary mt-7">اعرف أكتر وسجّل</Link>
         </div>
       </section>
+
+      {/* BEST SELLERS — آخر الصفحة */}
+      <div className="pb-20">
+        <BestSellers products={products.filter((p) => p.bestSeller)} />
+      </div>
     </>
   );
 }
