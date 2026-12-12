@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import AutoVideo from "@/components/AutoVideo";
+import BestSellers from "@/components/BestSellers";
 import ColorShowcase from "@/components/ColorShowcase";
 import HeroSlider from "@/components/HeroSlider";
 import ProductRail from "@/components/ProductRail";
@@ -14,6 +15,9 @@ export default function Home() {
     <>
       {/* HERO SLIDER */}
       <HeroSlider slides={heroSlides} />
+
+      {/* BEST SELLERS */}
+      <BestSellers products={products.filter((p) => p.bestSeller)} />
 
       {/* WINTER MODELS RAIL */}
       <section className="container-x pt-20">

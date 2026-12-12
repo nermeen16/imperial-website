@@ -36,6 +36,7 @@ export type Product = {
   specs: { label: string; value: string }[];
   badge?: string;
   featured?: boolean;
+  bestSeller?: boolean; // بيظهر في سكشن «الأكثر طلبًا» في الرئيسية
   price?: number; // بالجنيه — بيظهر بس لو site.showPrices = true
   kids?: boolean;
 };
@@ -108,6 +109,7 @@ export const products: Product[] = [
     ],
     badge: "جديد 2027",
     featured: true,
+    bestSeller: true,
   },
 ];
 
@@ -143,6 +145,7 @@ const img = (m: string, f: string) => `/products/${m}/${f}.webp`;
 const details: Record<string, Partial<Product>> = {
   mahy: {
     nameEn: "MAHY",
+    bestSeller: true,
     badge: "تطريز تركي",
     description:
       "طقم دفاية 4 قطع من قطيفة ناعمة جدًا، بكشكشة وتطريز دانتيل تركي على الأطراف وأكياس المخدات. موديل ماهي من كولكشن ناتاليا شتا 2027.",
@@ -159,6 +162,7 @@ const details: Record<string, Partial<Product>> = {
   },
   elvira: {
     nameEn: "ELVIRA",
+    bestSeller: true,
     badge: "تطريز تركي",
     description:
       "مفرش قطيفة بنقشة بارزة فخمة، وأطراف دانتيل مطرز تركي بشكل موجي — لمسة ملكية لأوضة العروسة. موديل ألفيرا من كولكشن ناتاليا شتا 2027.",
@@ -171,6 +175,7 @@ const details: Record<string, Partial<Product>> = {
   },
   "natalia-brand-quilt": {
     nameEn: "BRAND",
+    bestSeller: true,
     description:
       "لحاف قطيفة بنقشة أوراق بارزة، ناعم ودافي جدًا، بمقاس مميز وأكياس مخدات بنفس النقشة. متاح بخمس ألوان.",
     colors: [
@@ -188,6 +193,7 @@ const details: Record<string, Partial<Product>> = {
   },
   "pistache-quilt": {
     nameEn: "PISTAJ",
+    bestSeller: true,
     description:
       "طقم لحاف 4 قطع من فرو مضلّع ناعم جدًا (كوردروي فرو)، دافي وخفيف ومريح.",
     colors: [
