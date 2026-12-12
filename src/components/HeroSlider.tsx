@@ -64,7 +64,8 @@ export default function HeroSlider({ slides: all }: { slides: Slide[] }) {
             >
               {s.designed ? (
                 <Link href={s.href} aria-label={s.title} tabIndex={k === i ? 0 : -1} className="absolute inset-0 block bg-white">
-                  <Image src={s.image} alt={s.title} fill sizes="100vw" unoptimized className="object-contain" />
+                  <Image src={s.image} alt={s.title} fill sizes="100vw" unoptimized className={`object-contain ${s.imageDesktop ? "md:hidden" : ""}`} />
+                  {s.imageDesktop && <Image src={s.imageDesktop} alt={s.title} fill sizes="100vw" unoptimized className="hidden object-contain md:block" />}
                 </Link>
               ) : (<>
               <Image
