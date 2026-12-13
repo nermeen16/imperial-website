@@ -17,7 +17,7 @@ export default function Home() {
       <HeroSlider slides={heroSlides} />
 
       {/* WINTER MODELS RAIL */}
-      <section className="container-x pt-20">
+      <section className="container-x pt-10 sm:pt-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">ناتاليا · شتا 2027</p>
@@ -29,7 +29,7 @@ export default function Home() {
       </section>
 
       {/* COLLECTIONS */}
-      <section id="collections" className="container-x scroll-mt-28 py-20">
+      <section id="collections" className="container-x scroll-mt-28 py-12 sm:py-20">
         <div className="mb-12 text-center">
           <p className="eyebrow">كولكشنز 2027</p>
           <h2 className="section-title">خطّين.. لكل موسم فخامته</h2>
@@ -51,7 +51,7 @@ export default function Home() {
       </section>
 
       {/* VIDEOS */}
-      <section className="bg-gold-deep py-20">
+      <section className="bg-gold-deep py-12 sm:py-20">
         <div className="container-x">
           <div className="mb-12 text-center">
             <p className="text-sm font-bold text-accent-light">شوفي بنفسك</p>
@@ -74,14 +74,14 @@ export default function Home() {
       </section>
 
       {/* FEATURED MODEL */}
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="container-x">
           <ColorShowcase product={featured} />
         </div>
       </section>
 
       {/* CATEGORIES */}
-      <section className="container-x py-20">
+      <section className="container-x py-12 sm:py-20">
         <div className="mb-10 text-center">
           <p className="eyebrow">كل اللي العروسة محتاجاه</p>
           <h2 className="section-title">أقسام امبريال</h2>
@@ -102,7 +102,7 @@ export default function Home() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="bg-cream py-20">
+      <section className="bg-cream py-12 sm:py-20">
         <div className="container-x">
           <div className="mb-12 text-center">
             <p className="eyebrow">بسيطة جدًا</p>
@@ -125,7 +125,7 @@ export default function Home() {
       </section>
 
       {/* CUSTOM + TRADERS */}
-      <section className="container-x grid gap-6 pt-20 lg:grid-cols-2">
+      <section className="container-x grid gap-6 pt-10 sm:pt-20 lg:grid-cols-2">
         {/* على الموبايل والتابلت: الكلام فوق صورة العروسة */}
         <div className="relative flex min-h-[560px] flex-col justify-end overflow-hidden rounded-3xl bg-cream p-8 sm:min-h-[480px] sm:p-10 lg:block lg:min-h-0">
           <Image src="/banners/contact-mobile.webp" alt="" aria-hidden fill sizes="(max-width:1024px) 100vw, 1px" className="object-cover object-[22%_center] lg:hidden" />
@@ -150,12 +150,12 @@ export default function Home() {
       </section>
 
       {/* BEST SELLERS — آخر الصفحة */}
-      <div className="pb-20">
+      <div className="sm:pb-20">
         <BestSellers products={products.filter((p) => p.bestSeller)} />
       </div>
 
       {/* بانر السنة الجديدة قبل الفوتر — صورة للكمبيوتر وصورة للموبايل */}
-      <section className="container-x pt-20">
+      <section className="container-x pt-8 pb-10 sm:pt-20 sm:pb-0">
         <Link href="/products" aria-label="Happy New Year 2027 — كل المنتجات" className="block overflow-hidden rounded-3xl shadow-lg">
           <Image src="/banners/newyear-mobile.webp" alt="Happy New Year 2027 — ناتاليا وامبريال" width={1333} height={2000} unoptimized className="h-auto w-full md:hidden" />
           <Image src="/banners/newyear-desktop.webp" alt="Happy New Year 2027 — ناتاليا وامبريال" width={2000} height={828} unoptimized className="hidden h-auto w-full md:block" />
