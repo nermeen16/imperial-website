@@ -88,13 +88,35 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
           {categories.map((c) => {
-            const count = products.filter((p) => p.category === c.slug).length;
+            const inCat = products.filter((p) => p.category === c.slug);
+            const count = inCat.length;
+            // صورة الغلاف: أول موديل في القسم ليه صورة (الأكثر طلبًا الأول)
+            const withImg = [...inCat].sort((a, b) => Number(!!b.bestSeller) - Number(!!a.bestSeller)).find((p) => p.cover || p.colors[0]?.images[0]);
+            // صور الأقسام من غير كلام عليها
+            const fixed: Record<string, string> = {
+              comforters: "/products/galaxy/sky-room.webp",
+              quilts: "/products/pistaj/cream.webp",
+              "bed-sets": "/categories/bed-sets.webp",
+              sheets: "/categories/sheets.webp",
+              "bride-sets": "/banners/contact-mobile.webp",
+            };
+            const cover = fixed[c.slug] ?? (withImg ? withImg.cover ?? withImg.colors[0].images[0] : undefined);
             return (
-              <Link key={c.slug} href={`/products?category=${c.slug}`} className="group rounded-2xl border border-black/5 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-accent hover:shadow-md">
-                <span className="bg-gold mx-auto mb-4 block h-1 w-8 rounded" />
-                <h3 className="font-display text-lg text-brand group-hover:text-accent">{c.name}</h3>
-                <p className="mt-2 text-xs leading-5 text-black/50">{c.description}</p>
-                <p className="mt-3 text-xs font-bold text-accent">{count ? `${count} موديل` : "قريبًا"}</p>
+              <Link key={c.slug} href={`/products?category=${c.slug}`} className="group overflow-hidden rounded-2xl border border-black/5 bg-white text-center shadow-sm transition hover:-translate-y-1 hover:border-accent hover:shadow-md">
+                <div className="relative aspect-[4/3] overflow-hidden bg-cream">
+                  {cover ? (
+                    <Image src={cover} alt={c.name} fill sizes="(max-width:768px) 50vw, (max-width:1024px) 33vw, 17vw" className={`object-cover transition duration-700 group-hover:scale-105 ${c.slug === "bride-sets" ? "object-[20%_center]" : ""}`} />
+                  ) : (
+                    <div className="bg-gold-deep grid h-full place-items-center">
+                      <Image src="/brand/imperial-logo-white.png" alt="" width={1378} height={184} className="h-4 w-auto opacity-90" />
+                    </div>
+                  )}
+                </div>
+                <div className="p-4 sm:p-5">
+                  <h3 className="font-display text-lg text-brand group-hover:text-accent">{c.name}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-black/50">{c.description}</p>
+                  <p className="mt-2 text-xs font-bold text-accent">{count ? `${count} موديل` : "قريبًا"}</p>
+                </div>
               </Link>
             );
           })}

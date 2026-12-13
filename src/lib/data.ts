@@ -77,7 +77,7 @@ export const categories: Category[] = [
   { slug: "bed-sets", name: "مفارش", description: "مفارش سرير كاملة كلاسيك ومودرن" },
   { slug: "sheets", name: "ملايات", description: "ملايات ناعمة بمقاسات مختلفة" },
   { slug: "blankets", name: "بطاطين", description: "بطاطين دافية وناعمة" },
-  { slug: "quilts", name: "لحافات", description: "لحافات بحشو عالي الجودة" },
+  { slug: "quilts", name: "ألحفة", description: "ألحفة بحشو عالي الجودة" },
   { slug: "bride-sets", name: "أطقم العروسة", description: "باكدجات متكاملة لجهاز العروسة" },
 ];
 
@@ -369,7 +369,7 @@ export const heroSlides: Slide[] = [
     focus: "50% 72%",
     eyebrow: "ناتاليا · شتا 2027",
     title: "دفا يدوم.. وفخامة في كل تفصيلة",
-    text: "كولكشن الشتا الجديد من امبريال: دفايات ولحافات ومفارش بقطيفة ناعمة ونقشات بارزة.",
+    text: "كولكشن الشتا الجديد من امبريال: دفايات وألحفة ومفارش بقطيفة ناعمة ونقشات بارزة.",
     cta: "اكتشفي ناتاليا",
     href: "/collections/natalia",
   },
