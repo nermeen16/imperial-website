@@ -344,7 +344,7 @@ export function getLine(slug: string) {
 export type Slide = { image: string; focus?: string; eyebrow: string; title: string; text: string; cta: string; href: string; designed?: boolean; mobileOnly?: boolean; imageDesktop?: string; bg?: string };
 export const heroSlides: Slide[] = [
   {
-    image: "/banners/products-hero.webp",
+    image: "/banners/products-hero-b.webp",
     imageDesktop: "/banners/products-hero-desktop.webp", // نسخة الكمبيوتر
     designed: true,
     eyebrow: "منتجات امبريال",

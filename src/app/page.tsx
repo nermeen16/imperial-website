@@ -177,11 +177,14 @@ export default function Home() {
       </div>
 
       {/* بانر السنة الجديدة قبل الفوتر — صورة للكمبيوتر وصورة للموبايل */}
-      <section className="container-x pt-8 pb-10 sm:pt-20 sm:pb-0">
+      <section className="container-x pt-8 pb-2 sm:pt-20 sm:pb-0">
         <Link href="/products" aria-label="Happy New Year 2027 — كل المنتجات" className="block overflow-hidden rounded-3xl shadow-lg">
           <Image src="/banners/newyear-mobile.webp" alt="Happy New Year 2027 — ناتاليا وامبريال" width={1333} height={2000} unoptimized className="h-auto w-full md:hidden" />
           <Image src="/banners/newyear-desktop.webp" alt="Happy New Year 2027 — ناتاليا وامبريال" width={2000} height={828} unoptimized className="hidden h-auto w-full md:block" />
         </Link>
+        <div className="mt-6 flex justify-center sm:mt-8">
+          <Link href="/products" className="btn btn-accent !px-8 !py-3.5 text-lg shadow-lg">إبدأي سنة جديدة مع إمبريال ←</Link>
+        </div>
       </section>
     </>
   );
