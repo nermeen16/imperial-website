@@ -341,7 +341,7 @@ export function getLine(slug: string) {
 // ---- سلايدر أول الصفحة الرئيسية ----
 // لإضافة سلايد: حطي الصورة في public/slides/ وضيفي عنصر هنا
 // designed: صورة متصممة والكلام جوّاها — بتتعرض كاملة من غير كلام فوقها، والسلايد كله لينك
-export type Slide = { image: string; focus?: string; eyebrow: string; title: string; text: string; cta: string; href: string; designed?: boolean; mobileOnly?: boolean; imageDesktop?: string; bg?: string };
+export type Slide = { image: string; focus?: string; eyebrow: string; title: string; text: string; cta: string; href: string; designed?: boolean; mobileOnly?: boolean; imageDesktop?: string; bg?: string; withButton?: boolean };
 export const heroSlides: Slide[] = [
   {
     image: "/banners/products-hero-b.webp",
@@ -363,6 +363,17 @@ export const heroSlides: Slide[] = [
     text: "",
     cta: "كل المنتجات",
     href: "/products",
+  },
+  {
+    image: "/banners/mahy-slide.webp",
+    designed: true,
+    withButton: true, // ضل + زرار من غير كلام
+    bg: "#ede7e2",
+    eyebrow: "ناتاليا · شتا 2027",
+    title: "دفاية ماهي",
+    text: "",
+    cta: "شوفي ماهي",
+    href: "/products/mahy",
   },
   {
     image: "/collections/natalia-winter.webp",

@@ -64,8 +64,14 @@ export default function HeroSlider({ slides: all }: { slides: Slide[] }) {
             >
               {s.designed ? (
                 <Link href={s.href} aria-label={s.title} tabIndex={k === i ? 0 : -1} className="absolute inset-0 block bg-white" style={s.bg ? { background: s.bg } : undefined}>
-                  <Image src={s.image} alt={s.title} fill sizes="100vw" unoptimized className={`object-contain ${s.bg ? "object-bottom" : "object-top"} ${s.imageDesktop ? "md:hidden" : ""}`} />
+                  <Image src={s.image} alt={s.title} fill sizes="100vw" unoptimized className={`object-contain ${s.bg && s.imageDesktop ? "object-bottom" : s.bg ? "object-center" : "object-top"} ${s.imageDesktop ? "md:hidden" : ""}`} />
                   {s.imageDesktop && <Image src={s.imageDesktop} alt={s.title} fill sizes="100vw" unoptimized className={`hidden object-contain md:block ${s.bg ? "object-bottom" : ""}`} />}
+                  {s.withButton && (<>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                    <div className={`absolute inset-x-0 bottom-0 flex justify-center pb-16 transition-all duration-1000 sm:pb-20 ${k === i ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+                      <span className="btn btn-accent !px-8 !py-3.5 text-lg">{s.cta}</span>
+                    </div>
+                  </>)}
                 </Link>
               ) : (<>
               <Image
@@ -79,10 +85,11 @@ export default function HeroSlider({ slides: all }: { slides: Slide[] }) {
                 className={`object-cover transition-transform duration-[7000ms] ease-out ${k === i ? "scale-105" : "scale-100"}`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" />
+              {/* الموبايل: الزرار بس — الكمبيوتر: الكلام كله */}
               <div className={`absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-16 text-center text-white transition-all duration-1000 sm:pb-20 ${k === i ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
-                <p className="mb-3 rounded-full border border-white/40 bg-white/10 px-4 py-1 text-sm backdrop-blur">{s.eyebrow}</p>
-                <h2 className="max-w-4xl font-display text-4xl leading-tight drop-shadow-lg sm:text-6xl lg:text-7xl">{s.title}</h2>
-                <p className="mt-4 max-w-xl text-base leading-7 text-white/90 drop-shadow sm:text-lg">{s.text}</p>
+                <p className="mb-3 rounded-full border border-white/40 bg-white/10 px-4 py-1 text-sm backdrop-blur max-md:hidden">{s.eyebrow}</p>
+                <h2 className="max-w-4xl font-display text-4xl leading-tight drop-shadow-lg max-md:hidden sm:text-6xl lg:text-7xl">{s.title}</h2>
+                <p className="mt-4 max-w-xl text-base leading-7 text-white/90 drop-shadow max-md:hidden sm:text-lg">{s.text}</p>
                 <Link href={s.href} className="btn btn-accent mt-6 !px-8 !py-3.5 text-lg">{s.cta}</Link>
               </div>
               </>)}
@@ -100,7 +107,7 @@ export default function HeroSlider({ slides: all }: { slides: Slide[] }) {
         <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
           {slides.map((_, k) => (
             <button key={k} onClick={() => go(k)} aria-label={`سلايد ${k + 1}`} className="grid h-6 place-items-center">
-              <span className={`block h-1.5 rounded-full transition-all ${slides[i].designed ? (k === i ? "w-8 bg-brand" : "w-3 bg-brand/30") : k === i ? "w-8 bg-white" : "w-3 bg-white/45"}`} />
+              <span className={`block h-1.5 rounded-full transition-all ${slides[i].designed && !slides[i].withButton ? (k === i ? "w-8 bg-brand" : "w-3 bg-brand/30") : k === i ? "w-8 bg-white" : "w-3 bg-white/45"}`} />
             </button>
           ))}
         </div>
