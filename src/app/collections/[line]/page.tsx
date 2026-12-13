@@ -26,14 +26,13 @@ export default async function CollectionPage({ params }: Params) {
 
   return (
     <>
-      <section className="bg-ivory-silk relative overflow-hidden">
-        <div className="container-x flex min-h-[260px] flex-col items-center justify-center gap-5 py-16 sm:min-h-[340px]">
-          <span className="h-px w-24 bg-gradient-to-l from-transparent via-accent to-transparent" />
+      {(
+        // غلاف الكولكشن: تصميم جاهز (ناتاليا شتا / امبريال صيف)
+        <section className="container-x pt-4 sm:pt-6">
           <h1 className="sr-only">كولكشن {line.name} — {line.season}</h1>
-          <Image src={line.logo} alt={line.nameEn} width={1378} height={184} priority className="h-auto w-[min(80vw,560px)]" />
-          <span className="h-px w-24 bg-gradient-to-l from-transparent via-accent to-transparent" />
-        </div>
-      </section>
+          <Image src={`/banners/${line.slug}-cover.webp`} alt={`كولكشن ${line.name} — ${line.season}`} width={1600} height={2000} priority unoptimized className="mx-auto h-auto w-full max-w-[560px] rounded-3xl shadow-lg" />
+        </section>
+      )}
 
       <section id="models" className="container-x scroll-mt-28 py-16">
         <h2 className="section-title mb-8">موديلات {line.name}</h2>
