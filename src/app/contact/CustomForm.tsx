@@ -1,87 +1,72 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { WhatsAppIcon } from "@/components/Icons";
 import { allGovernorates, categories } from "@/lib/data";
 import { dealers, governorates } from "@/lib/dealers";
-import { submitCustomRequest } from "@/lib/requests";
+import { site, whatsappLink } from "@/lib/site";
 
-const MAX_IMAGES = 4;
-const MAX_MB = 8;
+// المرحلة الأولى: الطلب بيتبعت على واتساب امبريال برسالة جاهزة، والصور بتتبعت في نفس الشات.
+// (بعدين: API + قاعدة بيانات + رفع الصور — شوفي src/lib/requests.ts)
 
 export default function CustomForm() {
   const params = useSearchParams();
-  const [images, setImages] = useState<{ file: File; url: string }[]>([]);
   const [dealer, setDealer] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "done">("idle");
   const [error, setError] = useState("");
   const [ref, setRef] = useState("");
+  const [waUrl, setWaUrl] = useState("");
 
-  const imagesRef = useRef(images);
-  imagesRef.current = images;
-  useEffect(() => () => imagesRef.current.forEach((i) => URL.revokeObjectURL(i.url)), []);
-
-  const addFiles = (files: FileList | null) => {
-    if (!files) return;
-    setError("");
-    const next = [...images];
-    for (const f of Array.from(files)) {
-      if (!f.type.startsWith("image/")) { setError("لازم الملفات تكون صور."); continue; }
-      if (f.size > MAX_MB * 1024 * 1024) { setError(`حجم الصورة لازم يكون أقل من ${MAX_MB} ميجا.`); continue; }
-      if (next.length >= MAX_IMAGES) { setError(`أقصى عدد ${MAX_IMAGES} صور.`); break; }
-      next.push({ file: f, url: URL.createObjectURL(f) });
-    }
-    setImages(next);
-  };
-
-  const removeImg = (i: number) => {
-    URL.revokeObjectURL(images[i].url);
-    setImages(images.filter((_, idx) => idx !== i));
-  };
-
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
     const fd = new FormData(e.currentTarget);
     const get = (k: string) => String(fd.get(k) ?? "").trim();
     const phone = get("phone").replace(/\s/g, "");
     if (!/^01[0125]\d{8}$/.test(phone)) return setError("رقم الموبايل غير صحيح (مثال: 01012345678).");
-    if (!images.length) return setError("من فضلك ارفعي صورة واحدة على الأقل للموديل.");
     const dealerName = dealer === "other" ? get("dealerOther") : dealer;
     if (!dealerName) return setError("من فضلك اكتبي اسم التاجر.");
 
-    setStatus("sending");
-    const res = await submitCustomRequest({
-      name: get("name"),
-      phone,
-      governorate: get("governorate"),
-      category: get("category"),
-      model: get("model"),
-      color: get("color"),
-      size: get("size"),
-      dealer: dealerName,
-      notes: get("notes"),
-      images: images.map((i) => i.file),
-    });
-    setRef(res.ref);
+    const refNo = "IMP-" + Date.now().toString().slice(-6);
+    const msg = [
+      `أهلًا ${site.name}، عايزة أطلب تصميم خاص:`,
+      `• رقم الطلب: ${refNo}`,
+      `• الاسم: ${get("name")}`,
+      `• الموبايل: ${phone}`,
+      `• المحافظة: ${get("governorate")}`,
+      `• نوع المنتج: ${get("category")}`,
+      `• الموديل: ${get("model")}`,
+      get("color") ? `• اللون: ${get("color")}` : null,
+      get("size") ? `• المقاس: ${get("size")}` : null,
+      `• التاجر: ${dealerName}`,
+      get("notes") ? `• ملاحظات: ${get("notes")}` : null,
+      "",
+      "📷 هبعتلكم صورة الموديل هنا في الشات.",
+    ].filter((x) => x !== null).join("\n");
+    const url = whatsappLink(msg);
+    setRef(refNo);
+    setWaUrl(url);
     setStatus("done");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.open(url, "_blank");
+    setTimeout(() => document.getElementById("custom")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   };
 
   if (status === "done") {
     return (
       <div className="py-10 text-center">
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-green-100 text-3xl text-green-600">✓</div>
-        <h3 className="mt-5 font-display text-2xl text-brand">طلبك وصلنا!</h3>
+        <h3 className="mt-5 font-display text-2xl text-brand">فاضل خطوة واحدة!</h3>
         <p className="mt-2 text-black/60">رقم الطلب: <b dir="ltr">{ref}</b></p>
         <p className="mx-auto mt-3 max-w-md leading-7 text-black/60">
+          اتفتحلك واتساب برسالة فيها كل بياناتك. دوسي <b>إرسال</b> في واتساب، وبعدها <b>ابعتي صورة الموديل</b> في نفس الشات.
           هنراجع الموديل ونبلغ التاجر بالسعر والميعاد خلال أيام، وهو هيتواصل معاكي.
         </p>
-        <div className="mt-7 flex justify-center gap-3">
+        <a href={waUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp mt-6 !px-8 !py-3.5"><WhatsAppIcon size={20} /> افتحي واتساب تاني</a>
+        <div className="mt-4 flex justify-center gap-3">
           <Link href="/products" className="btn btn-primary">كملي تصفح المنتجات</Link>
-          <button onClick={() => { setStatus("idle"); setImages([]); setDealer(""); }} className="btn btn-outline text-brand">طلب جديد</button>
+          <button onClick={() => { setStatus("idle"); setDealer(""); }} className="btn btn-outline text-brand">طلب جديد</button>
         </div>
       </div>
     );
@@ -127,28 +112,12 @@ export default function CustomForm() {
         <input id="size" name="size" className="field" placeholder="مثلًا: 240 × 260 سم" />
       </div>
 
-      <div className="sm:col-span-2">
-        <span className={label}>صورة الموديل * <span className="font-normal text-black/50">(لحد {MAX_IMAGES} صور)</span></span>
-        <label
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
-          className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-accent/50 bg-cream px-6 py-10 text-center transition hover:border-accent"
-        >
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.6"><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3M12 4v12M7 9l5-5 5 5" /></svg>
-          <span className="font-bold text-brand">دوسي هنا أو اسحبي الصور</span>
-          <span className="text-xs text-black/50">JPG أو PNG — أقل من {MAX_MB} ميجا للصورة</span>
-          <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
-        </label>
-        {!!images.length && (
-          <div className="mt-4 grid grid-cols-4 gap-3">
-            {images.map((img, i) => (
-              <div key={img.url} className="relative aspect-square overflow-hidden rounded-xl ring-1 ring-black/10">
-                <Image src={img.url} alt={`صورة ${i + 1}`} fill className="object-cover" unoptimized />
-                <button type="button" onClick={() => removeImg(i)} className="absolute top-1 left-1 grid h-7 w-7 place-items-center rounded-full bg-black/60 text-white" aria-label="حذف">×</button>
-              </div>
-            ))}
-          </div>
-        )}
+      <div className="sm:col-span-2 flex items-start gap-3 rounded-2xl border-2 border-dashed border-accent/50 bg-cream p-5">
+        <span className="text-2xl">📷</span>
+        <p className="text-sm leading-7 text-black/70">
+          <b className="text-brand">صورة الموديل:</b> بعد ما تدوسي «ابعتي الطلب» هيفتحلك واتساب برسالة فيها بياناتك —
+          ابعتيها، وبعدها ابعتي صورة الموديل (أو أكتر) في نفس الشات.
+        </p>
       </div>
 
       <div className="sm:col-span-2">
@@ -180,8 +149,8 @@ export default function CustomForm() {
       {error && <p className="sm:col-span-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
       <div className="sm:col-span-2">
-        <button disabled={status === "sending"} className="btn btn-primary w-full !py-4 text-lg disabled:opacity-60">
-          {status === "sending" ? "جاري الإرسال…" : "ابعتي الطلب"}
+        <button className="btn btn-whatsapp w-full !py-4 text-lg">
+          <WhatsAppIcon size={22} /> ابعتي الطلب على واتساب
         </button>
       </div>
     </form>
