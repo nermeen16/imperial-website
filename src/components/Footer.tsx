@@ -6,7 +6,7 @@ import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./Icons";
 
 export default function Footer() {
   return (
-    <footer className="bg-gold-deep text-white/85 mt-6 sm:mt-24">
+    <footer className="bg-gold-deep text-white/85 mt-6 sm:mt-14">
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
           <Logo className="h-9 w-auto" white />

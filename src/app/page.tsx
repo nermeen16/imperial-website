@@ -27,7 +27,7 @@ export default function Home() {
       <TrustedBy />
 
       {/* WINTER MODELS RAIL */}
-      <section className="container-x pt-10 sm:pt-20">
+      <section className="container-x pt-10 sm:pt-12">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">ناتاليا · شتا 2027</p>
@@ -39,7 +39,7 @@ export default function Home() {
       </section>
 
       {/* COLLECTIONS */}
-      <section id="collections" className="container-x scroll-mt-28 py-12 sm:py-20">
+      <section id="collections" className="container-x scroll-mt-28 py-12 sm:py-12">
         <div className="mb-12 text-center">
           <p className="eyebrow">كولكشنز 2027</p>
           <h2 className="section-title">خطّين.. لكل موسم فخامته</h2>
@@ -61,7 +61,7 @@ export default function Home() {
       </section>
 
       {/* VIDEOS */}
-      <section className="bg-gold-deep py-12 sm:py-20">
+      <section className="bg-gold-deep py-12 sm:py-12">
         <div className="container-x">
           <div className="mb-12 text-center">
             <p className="text-sm font-bold text-accent-light">شوفي بنفسك</p>
@@ -84,7 +84,7 @@ export default function Home() {
       </section>
 
       {/* COLOR PICK (زي النسخة التانية) */}
-      <section className="overflow-hidden bg-[linear-gradient(180deg,#fff,#fcf8ef_40%,#fff)] py-12 sm:py-24">
+      <section className="overflow-hidden bg-[linear-gradient(180deg,#fff,#fcf8ef_40%,#fff)] py-12 sm:py-14">
         <div className="container-x">
           <SectionHead eyebrow="امبريال · ألوان الموسم" sub="كل موديل بكل ألوانه الحقيقية. اختاري اللون اللي يناسب أوضتك وابعتيه لنا على طول.">
             اختاري لونك.. <span className="gold-text">وشوفيه</span><br className="hidden sm:block" /> قبل ما تطلبي
@@ -94,12 +94,12 @@ export default function Home() {
       </section>
 
       {/* CATEGORIES */}
-      <section className="container-x py-12 sm:py-20">
+      <section className="container-x py-12 sm:py-12">
         <div className="mb-10 text-center">
           <p className="eyebrow">كل اللي العروسة محتاجاه</p>
           <h2 className="section-title">أقسام امبريال</h2>
         </div>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7">
           {categories.map((c) => {
             const inCat = products.filter((p) => p.category === c.slug);
             const count = inCat.length;
@@ -140,7 +140,7 @@ export default function Home() {
       <OrderFast />
 
       {/* AUDIENCES (زي النسخة التانية) */}
-      <section className="container-x py-12 sm:py-24">
+      <section className="container-x py-12 sm:py-14">
         <SectionHead eyebrow="امبريال · سهلة وقريبة">
           كل اللي محتاجاه.. <span className="gold-text">بسهولة</span><br className="hidden sm:block" /> وفخامة في مكان واحد
         </SectionHead>
@@ -151,12 +151,12 @@ export default function Home() {
       <Coverage />
 
       {/* BEST SELLERS — آخر الصفحة */}
-      <div className="sm:pb-20">
+      <div className="sm:pb-12">
         <BestSellers products={products.filter((p) => p.bestSeller)} />
       </div>
 
       {/* بانر السنة الجديدة قبل الفوتر — صورة للكمبيوتر وصورة للموبايل */}
-      <section className="container-x pt-8 pb-2 sm:pt-20 sm:pb-0">
+      <section className="container-x pt-8 pb-2 sm:pt-12 sm:pb-0">
         <Link href="/products" aria-label="Happy New Year 2027 — كل المنتجات" className="block overflow-hidden rounded-3xl shadow-lg">
           <Image src="/banners/newyear-mobile.webp" alt="Happy New Year 2027 — ناتاليا وامبريال" width={1333} height={2000} unoptimized className="h-auto w-full md:hidden" />
           <Image src="/banners/newyear-desktop.webp" alt="Happy New Year 2027 — ناتاليا وامبريال" width={2000} height={828} unoptimized className="hidden h-auto w-full md:block" />

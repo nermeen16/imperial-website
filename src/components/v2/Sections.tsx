@@ -18,7 +18,7 @@ export function SectionHead({ eyebrow, children, sub }: { eyebrow: string; child
 export function TrustedBy() {
   const names = dealers.map((d) => d.name);
   return (
-    <section className="pt-16 sm:pt-20">
+    <section className="pt-16 sm:pt-12">
       <h2 className="title-v2 px-5 text-center !text-2xl sm:!text-3xl">
         موجودين عند أكتر من <span className="gold-text">+{Math.floor(dealers.length / 10) * 10} تاجر</span> في {governorates.length} محافظة
       </h2>
@@ -51,7 +51,7 @@ export function Coverage() {
   const branches = dealers.reduce((n, d) => n + d.branches.length, 0);
   const top = governorates.slice(0, chipSpots.length);
   return (
-    <section className="container-x py-12 sm:py-24">
+    <section className="container-x py-12 sm:py-14">
       <SectionHead eyebrow="امبريال · قريبة منك" sub="تجار امبريال المعتمدين في المحافظات. اختاري محافظتك وكلّمي التاجر على طول بالتليفون أو الواتساب.">
         قريبة منك.. في <span className="gold-text">كل محافظة</span>
       </SectionHead>
@@ -102,7 +102,7 @@ const steps = ["اختاري الموديل", "حددي اللون والمقا�
 export function OrderFast() {
   const msg = `أهلًا ${site.name}، عايزة أطلب دفاية دوللي (DOLLY) — اللون: لافندر`;
   return (
-    <section className="container-x grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-12 lg:py-24">
+    <section className="container-x grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-12 lg:py-14">
       <div>
         <span className="pill-eyebrow">امبريال · طلب سريع</span>
         <h2 className="title-v2 mt-4">اطلبي موديلك<br />في <span className="gold-text">دقايق</span></h2>
@@ -153,7 +153,7 @@ export function OrderFast() {
 export function CtaBanner() {
   return (
     <section className="px-3 pt-8 sm:px-5">
-      <div className="hero-gold relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] px-5 py-16 text-center sm:rounded-[2.5rem] sm:py-20">
+      <div className="hero-gold relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] px-5 py-16 text-center sm:rounded-[2.5rem] sm:py-12">
         <div className="grid-faint pointer-events-none absolute inset-0" />
         <div className="relative">
           <h2 className="font-display text-3xl leading-snug sm:text-5xl">جهّزي أوضتك كاملة<br />في 4 خطوات بس</h2>
