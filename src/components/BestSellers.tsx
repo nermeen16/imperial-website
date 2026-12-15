@@ -93,7 +93,7 @@ export default function BestSellers({ products, title = "الأكثر طلبًا
   if (!products.length) return null;
 
   return (
-    <section className="container-x pt-10 sm:pt-12">
+    <section className="container-x pt-8 sm:pt-12">
       <div className="mb-8 flex items-end justify-between gap-4">
         <div>
           <p className="eyebrow" dir="ltr" style={{ textAlign: "right" }}>Best Seller</p>

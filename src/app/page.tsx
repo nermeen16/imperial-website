@@ -27,7 +27,7 @@ export default function Home() {
       <TrustedBy />
 
       {/* WINTER MODELS RAIL */}
-      <section className="container-x pt-10 sm:pt-12">
+      <section className="container-x pt-8 sm:pt-12">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">ناتاليا · شتا 2027</p>
@@ -39,7 +39,7 @@ export default function Home() {
       </section>
 
       {/* COLLECTIONS */}
-      <section id="collections" className="container-x scroll-mt-28 py-12 sm:py-12">
+      <section id="collections" className="container-x scroll-mt-28 py-8 sm:py-12">
         <div className="mb-12 text-center">
           <p className="eyebrow">كولكشنز 2027</p>
           <h2 className="section-title">خطّين.. لكل موسم فخامته</h2>
@@ -61,7 +61,7 @@ export default function Home() {
       </section>
 
       {/* VIDEOS */}
-      <section className="bg-gold-deep py-12 sm:py-12">
+      <section className="bg-gold-deep py-8 sm:py-12">
         <div className="container-x">
           <div className="mb-12 text-center">
             <p className="text-sm font-bold text-accent-light">شوفي بنفسك</p>
@@ -84,7 +84,7 @@ export default function Home() {
       </section>
 
       {/* COLOR PICK (زي النسخة التانية) */}
-      <section className="overflow-hidden bg-[linear-gradient(180deg,#fff,#fcf8ef_40%,#fff)] py-12 sm:py-14">
+      <section className="overflow-hidden bg-[linear-gradient(180deg,#fff,#fcf8ef_40%,#fff)] py-8 sm:py-14">
         <div className="container-x">
           <SectionHead eyebrow="امبريال · ألوان الموسم" sub="كل موديل بكل ألوانه الحقيقية. اختاري اللون اللي يناسب أوضتك وابعتيه لنا على طول.">
             اختاري لونك.. <span className="gold-text">وشوفيه</span><br className="hidden sm:block" /> قبل ما تطلبي
@@ -94,7 +94,7 @@ export default function Home() {
       </section>
 
       {/* CATEGORIES */}
-      <section className="container-x py-12 sm:py-12">
+      <section className="container-x py-8 sm:py-12">
         <div className="mb-10 text-center">
           <p className="eyebrow">كل اللي العروسة محتاجاه</p>
           <h2 className="section-title">أقسام امبريال</h2>
@@ -140,7 +140,7 @@ export default function Home() {
       <OrderFast />
 
       {/* AUDIENCES (زي النسخة التانية) */}
-      <section className="container-x py-12 sm:py-14">
+      <section className="container-x py-8 sm:py-14">
         <SectionHead eyebrow="امبريال · سهلة وقريبة">
           كل اللي محتاجاه.. <span className="gold-text">بسهولة</span><br className="hidden sm:block" /> وفخامة في مكان واحد
         </SectionHead>
